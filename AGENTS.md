@@ -9,7 +9,7 @@ These rules take precedence over the Laravel Boost guidelines below.
 
 ## Commands
 
-- Tests: `php artisan test --compact` (one file: `--filter=ClassName`). Tests run on PostgreSQL (`Life-Log_testing`).
+- Tests: `php artisan test --compact` (one file: `--filter=ClassName`).
 - PHP format: `vendor/bin/pint --dirty` (CI runs `vendor/bin/pint --test`).
 - JS/Vue/CSS format: `npm run format` (CI runs `npm run format:check`).
 - Build: `npm run build`. Dev: `composer run dev`, or `php artisan serve` at `http://localhost:8000`.
