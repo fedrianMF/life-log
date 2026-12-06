@@ -48,7 +48,7 @@ class EventControllerTest extends TestCase
             'data' => $eventData,
         ]);
 
-        $response->assertRedirect(route('home'));
+        $response->assertRedirect(route('events.index'));
         $event = Event::sole();
         $this->assertTrue($event->user->is($user));
         $this->assertSame('2026-11-25 01:30:00', $event->started_at->format('Y-m-d H:i:s'));
@@ -116,7 +116,7 @@ class EventControllerTest extends TestCase
                 'currency' => 'BOB',
                 'unexpected' => 'not stored',
             ],
-        ])->assertRedirect(route('home'));
+        ])->assertRedirect(route('events.index'));
 
         $this->assertSame(
             ['amount_cents' => 1500, 'currency' => 'BOB'],
@@ -131,8 +131,9 @@ class EventControllerTest extends TestCase
         $event = Event::factory()->expense()->for($user)->create([
             'started_at' => '2026-11-25 01:30:00+00',
         ]);
+        Event::factory()->expense()->for(User::factory()->create())->create();
 
-        $response = $this->actingAs($user)->get(route('home'));
+        $response = $this->actingAs($user)->get(route('events.index'));
 
         $response->assertOk();
         $response->assertInertia(fn (Assert $page): Assert => $page
@@ -157,7 +158,7 @@ class EventControllerTest extends TestCase
             'data' => ['amount_cents' => 2750, 'currency' => 'BOB'],
         ]);
 
-        $response->assertRedirect(route('home'));
+        $response->assertRedirect(route('events.index'));
         $this->assertSame('Updated note', $event->refresh()->notes);
         $this->assertSame(2750, $event->data['amount_cents']);
     }
@@ -221,7 +222,7 @@ class EventControllerTest extends TestCase
             'removed_attachment_ids' => [$existingAttachment->id],
         ]);
 
-        $response->assertRedirect(route('home'));
+        $response->assertRedirect(route('events.index'));
         $this->assertDatabaseCount('events', 2);
         $this->assertModelExists($existingAttachment);
         Storage::disk('local')->assertExists($existingAttachment->path);
@@ -256,7 +257,7 @@ class EventControllerTest extends TestCase
 
     public function test_guest_is_redirected_to_login_from_the_timeline(): void
     {
-        $response = $this->get(route('home'));
+        $response = $this->get(route('events.index'));
 
         $response->assertRedirect(route('login'));
     }

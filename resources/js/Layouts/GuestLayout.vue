@@ -15,3 +15,9 @@
         </div>
     </main>
 </template>
+
+<style scoped>
+.guest-shell {
+    background: var(--cui-tertiary-bg);
+}
+</style>

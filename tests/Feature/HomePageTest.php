@@ -11,24 +11,27 @@ class HomePageTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_authenticated_user_gets_the_timeline_with_shared_user_data(): void
+    public function test_authenticated_user_gets_the_dashboard_with_shared_user_data(): void
     {
         $user = User::factory()->create([
-            'name' => 'Felix',
-            'email' => 'felix@example.com',
+            'name' => 'Demo user',
+            'email' => 'demo@example.com',
         ]);
 
         $response = $this->actingAs($user)->get(route('home'));
 
         $response->assertOk();
         $response->assertInertia(fn (Assert $page): Assert => $page
-            ->component('Events/Index', false)
-            ->where('auth.user.name', 'Felix')
-            ->where('auth.user.email', 'felix@example.com')
+            ->component('Dashboard', false)
+            ->where('auth.user.name', 'Demo user')
+            ->where('auth.user.email', 'demo@example.com')
             ->where('app.userTimezone', 'America/La_Paz')
-            ->has('catalogs.eventTypes', 0)
-            ->has('events.data', 0)
         );
+    }
+
+    public function test_guest_is_redirected_to_login_from_the_dashboard(): void
+    {
+        $this->get(route('home'))->assertRedirect(route('login'));
     }
 
     public function test_guest_gets_the_login_page(): void

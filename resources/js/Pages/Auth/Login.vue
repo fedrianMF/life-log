@@ -2,7 +2,6 @@
 import Icon from '../../Components/Icon.vue';
 import GuestLayout from '../../Layouts/GuestLayout.vue';
 import { Head } from '@inertiajs/vue3';
-import { cibGoogle } from '@coreui/icons/dist/esm/brand/cib-google.js';
 
 defineOptions({ layout: GuestLayout });
 </script>
@@ -18,7 +17,7 @@ defineOptions({ layout: GuestLayout });
             href="/auth/google/redirect"
             class="btn btn-primary w-100 d-inline-flex align-items-center justify-content-center gap-2"
         >
-            <Icon :icon="cibGoogle" :size="20" />
+            <Icon name="google" :size="20" />
             Sign in with Google
         </a>
     </div>

@@ -1,7 +1,66 @@
+<script>
+import {
+    cibGoogle,
+    cilAccountLogout,
+    cilCamera,
+    cilChartPie,
+    cilChartLine,
+    cilChevronBottom,
+    cilContrast,
+    cilDinner,
+    cilHome,
+    cilImage,
+    cilList,
+    cilLockLocked,
+    cilMenu,
+    cilMoon,
+    cilNotes,
+    cilPencil,
+    cilPlus,
+    cilPuzzle,
+    cilSpeedometer,
+    cilStar,
+    cilSun,
+    cilUser,
+    cilWalk,
+    cilWallet,
+    cilWeightlifitng,
+} from '@coreui/icons';
+
+const icons = {
+    google: cibGoogle,
+    logout: cilAccountLogout,
+    camera: cilCamera,
+    charts: cilChartPie,
+    stats: cilChartLine,
+    chevronDown: cilChevronBottom,
+    contrast: cilContrast,
+    meal: cilDinner,
+    home: cilHome,
+    list: cilList,
+    pages: cilLockLocked,
+    menu: cilMenu,
+    moon: cilMoon,
+    notes: cilNotes,
+    plus: cilPlus,
+    components: cilPuzzle,
+    dashboard: cilSpeedometer,
+    star: cilStar,
+    forms: cilPencil,
+    icons: cilImage,
+    sun: cilSun,
+    user: cilUser,
+    walk: cilWalk,
+    expense: cilWallet,
+    exercise: cilWeightlifitng,
+};
+</script>
+
 <script setup>
-defineProps({
-    icon: {
-        type: Array,
+const props = defineProps({
+    name: {
+        type: String,
+        validator: (name) => Object.hasOwn(icons, name),
         required: true,
     },
     size: {
@@ -16,9 +75,9 @@ defineProps({
         class="icon"
         :width="size"
         :height="size"
-        :viewBox="`0 0 ${icon[0]}`"
+        :viewBox="`0 0 ${icons[props.name][0]}`"
         aria-hidden="true"
         focusable="false"
-        v-html="icon[1]"
+        v-html="icons[props.name][1]"
     ></svg>
 </template>
