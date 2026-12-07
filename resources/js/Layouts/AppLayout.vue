@@ -1,7 +1,7 @@
 <script setup>
 import AppFooter from '../Components/Layout/AppFooter.vue';
 import AppHeader from '../Components/Layout/AppHeader.vue';
-import AppSidebar from '../Components/Layout/AppSidebar.vue';
+import AppSidebar from '../Components/Layout/Sidebar/AppSidebar.vue';
 import { usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 
