@@ -1,6 +1,6 @@
 # Accessibility
 
-Source: WCAG 2.2, WAI-ARIA Authoring Practices, and MDN. The project sets a stricter target size than WCAG AA.
+Source: WCAG 2.2, WAI-ARIA Authoring Practices, and MDN.
 
 ## Native elements first
 
@@ -25,9 +25,9 @@ Source: WCAG 2.2, WAI-ARIA Authoring Practices, and MDN. The project sets a stri
 
 ## Target size
 
-- The project requires at least 44 by 44 CSS pixels for every tap target (AGENTS.md). This is stricter than WCAG 2.2 AA (24 by 24, SC 2.5.8) and matches the AAA criterion (SC 2.5.5).
+- Use the minimum tap-target size the project sets. Mobile-first projects commonly use 44 by 44 CSS pixels, which matches the WCAG 2.2 AAA criterion (SC 2.5.5). WCAG 2.2 AA requires 24 by 24 (SC 2.5.8).
 - Keep at least 8px between adjacent targets.
-- Style rules for this are in the `coreui-styling` skill.
+- Styling rules for targets are in the styling skill.
 
 ## Destructive actions
 
@@ -36,5 +36,5 @@ Source: WCAG 2.2, WAI-ARIA Authoring Practices, and MDN. The project sets a stri
 
 ## Language
 
-- All UI text is in English (AGENTS.md).
+- Write all UI text in the language the project sets.
 - Keep status messages as text. Do not convey status by color or icon alone (WCAG SC 1.4.1).

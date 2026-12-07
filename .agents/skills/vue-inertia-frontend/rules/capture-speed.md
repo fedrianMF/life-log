@@ -1,6 +1,6 @@
 # Capture speed
 
-Project rule (AGENTS.md): a common entry takes under 15 seconds on a phone. These are general mobile form practices that serve that rule.
+Use these practices for any form that a user fills many times a day on a phone. If the project sets a time target for an entry, the project's docs state it.
 
 ## Fewest fields
 

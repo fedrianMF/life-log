@@ -1,19 +1,19 @@
 # Icons
 
-Project rule (AGENTS.md): every icon renders through `resources/js/Components/Icon.vue`, which uses `@coreui/icons`.
+Render every icon through one shared icon component that wraps the project's icon package. If the project has no such component, create one before the first icon is used.
 
 ## Rendering
 
-- Pass the icon definition to `Icon` through its `icon` prop. Set `size` only when the design needs a size other than the default.
-- Icons are decorative by default. `Icon.vue` sets `aria-hidden="true"` and `focusable="false"` on the SVG. Keep both.
+- Pass the icon name to the shared component through its props. Set a size only when the design needs one other than the default.
+- Icons are decorative by default. The shared icon component sets `aria-hidden="true"` and `focusable="false"` on the SVG. Keep both.
 - When an icon is the only content of a control, the control needs the accessible name: `aria-label` on the button, or visible text. The icon never carries the name.
 - Do not write inline `<svg>` markup in pages or components.
 
 ## Importing
 
-- Import named icons from the package root: `import { cilPlus } from '@coreui/icons';`. This is the only import style for the project.
-- Import only the icons the file renders, in one import line per file.
-- Verify that the production build keeps the bundle small, with `npm run build`, after adding a new icon import.
+- Import named icons from the package root, not from deep paths. Import only the icons the module renders.
+- Keep the imports in the shared component, so pages never import the icon package directly.
+- Verify that the production build keeps the bundle small after adding a new icon import.
 
 ## Choosing icons
 

@@ -1,5 +1,6 @@
 <script>
 import {
+    cibApple,
     cibGoogle,
     cilAccountLogout,
     cilCamera,
@@ -28,6 +29,7 @@ import {
 } from '@coreui/icons';
 
 const icons = {
+    apple: cibApple,
     google: cibGoogle,
     logout: cilAccountLogout,
     camera: cilCamera,

@@ -44,4 +44,21 @@ class HomePageTest extends TestCase
             ->where('auth.user', null)
         );
     }
+
+    public function test_login_route_uses_the_auth_login_path(): void
+    {
+        $this->assertSame('/auth/login', parse_url(route('login'), PHP_URL_PATH));
+    }
+
+    public function test_old_login_path_is_not_found(): void
+    {
+        $this->get('/login')->assertNotFound();
+    }
+
+    public function test_authenticated_user_is_redirected_away_from_login(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get(route('login'))->assertRedirect(route('home'));
+    }
 }

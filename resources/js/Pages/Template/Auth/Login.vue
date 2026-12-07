@@ -20,16 +20,6 @@ defineOptions({ layout: GuestLayout });
                 placeholder="demo@example.com"
             />
         </div>
-        <div>
-            <label class="form-label" for="demo-login-password">Password</label
-            ><input
-                id="demo-login-password"
-                class="form-control"
-                type="password"
-                autocomplete="off"
-                placeholder="Password"
-            />
-        </div>
         <div class="form-check">
             <input id="demo-login-remember" class="form-check-input" type="checkbox" /><label
                 class="form-check-label"
@@ -40,7 +30,6 @@ defineOptions({ layout: GuestLayout });
         <button type="submit" class="btn btn-primary w-100">Sign in</button>
     </form>
     <div class="d-flex flex-wrap gap-3 mt-4">
-        <Link href="/template/auth/reset-password">Forgot password?</Link
-        ><Link href="/template/auth/register">Create account</Link><Link href="/">Dashboard</Link>
+        <Link href="/template/auth/register">Create account</Link><Link href="/">Dashboard</Link>
     </div>
 </template>
