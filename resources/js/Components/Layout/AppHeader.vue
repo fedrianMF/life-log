@@ -31,19 +31,31 @@ defineExpose({ focusNavigationToggle: () => navigationToggle.value?.focus() });
                 aria-label="Toggle navigation"
                 @click="emit('toggle-navigation')"
             >
-                <Icon name="menu" :size="24" />
+                <Icon
+                    name="menu"
+                    :size="24"
+                />
             </button>
             <div class="header-nav ms-auto d-flex align-items-center gap-2">
                 <Link
                     href="/events/create"
                     class="nav-link app-tap-target d-flex align-items-center gap-1"
                 >
-                    <Icon name="plus" :size="18" />
+                    <Icon
+                        name="plus"
+                        :size="18"
+                    />
                     <span>Capture</span>
                 </Link>
-                <div class="vr my-2" aria-hidden="true"></div>
+                <div
+                    class="vr my-2"
+                    aria-hidden="true"
+                ></div>
                 <ThemeMenu />
-                <UserMenu v-if="user" :user="user" />
+                <UserMenu
+                    v-if="user"
+                    :user="user"
+                />
             </div>
         </div>
         <div class="container-fluid px-4 py-2">

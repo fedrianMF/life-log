@@ -15,12 +15,26 @@ defineOptions({ layout: AppLayout });
         <div class="card-header"><strong>Range</strong></div>
         <div class="card-body d-grid gap-4">
             <div>
-                <label class="form-label" for="demo-range-default">Default range</label
-                ><input id="demo-range-default" class="form-range" type="range" />
+                <label
+                    class="form-label"
+                    for="demo-range-default"
+                >
+                    Default range
+                </label>
+                <input
+                    id="demo-range-default"
+                    class="form-range"
+                    type="range"
+                />
             </div>
             <div>
-                <label class="form-label" for="demo-range-steps">Range with steps</label
-                ><input
+                <label
+                    class="form-label"
+                    for="demo-range-steps"
+                >
+                    Range with steps
+                </label>
+                <input
                     id="demo-range-steps"
                     class="form-range"
                     type="range"
@@ -30,8 +44,18 @@ defineOptions({ layout: AppLayout });
                 />
             </div>
             <div>
-                <label class="form-label" for="demo-range-disabled">Disabled range</label
-                ><input id="demo-range-disabled" class="form-range" type="range" disabled />
+                <label
+                    class="form-label"
+                    for="demo-range-disabled"
+                >
+                    Disabled range
+                </label>
+                <input
+                    id="demo-range-disabled"
+                    class="form-range"
+                    type="range"
+                    disabled
+                />
             </div>
         </div>
     </div>

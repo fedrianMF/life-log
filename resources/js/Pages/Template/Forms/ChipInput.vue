@@ -16,7 +16,12 @@ defineOptions({ layout: AppLayout });
         <div class="card-body d-grid gap-3">
             <p class="text-body-secondary mb-0">Static examples of the template chip styles.</p>
             <div>
-                <label class="form-label" for="demo-chip-input">Add a tag</label>
+                <label
+                    class="form-label"
+                    for="demo-chip-input"
+                >
+                    Add a tag
+                </label>
                 <div class="chip-input">
                     <span class="chip">Walking</span>
                     <span class="chip">Meals</span>

@@ -22,6 +22,7 @@ Read the docs the task needs before you start. Skip the rest.
 - Tests: `php artisan test --compact` (one file: `--filter=ClassName`).
 - PHP format: `vendor/bin/pint --dirty` (CI runs `vendor/bin/pint --test`).
 - JS/Vue/CSS format: `npm run format` (CI runs `npm run format:check`).
+- CSS lint (includes Vue `<style>` blocks): `npm run lint:css`.
 - Build: `npm run build`. Dev: `composer run dev`, or `php artisan serve` at `http://localhost:8000`.
 - Before finishing a task, run the tests closest to the change, Pint, `format:check` and `build`, and report anything you could not run.
 

@@ -16,24 +16,49 @@ defineOptions({ layout: AppLayout });
         <div class="card-body d-grid gap-4">
             <nav aria-label="Single item breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item active" aria-current="page">Home</li>
+                    <li
+                        class="breadcrumb-item active"
+                        aria-current="page"
+                    >
+                        Home
+                    </li>
                 </ol>
             </nav>
             <nav aria-label="Two item breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item">
-                        <Link href="/" class="app-tap-target">Home</Link>
+                        <Link
+                            href="/"
+                            class="app-tap-target"
+                        >
+                            Home
+                        </Link>
                     </li>
-                    <li class="breadcrumb-item active" aria-current="page">Library</li>
+                    <li
+                        class="breadcrumb-item active"
+                        aria-current="page"
+                    >
+                        Library
+                    </li>
                 </ol>
             </nav>
             <nav aria-label="Three item breadcrumb">
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item">
-                        <Link href="/" class="app-tap-target">Home</Link>
+                        <Link
+                            href="/"
+                            class="app-tap-target"
+                        >
+                            Home
+                        </Link>
                     </li>
                     <li class="breadcrumb-item">Library</li>
-                    <li class="breadcrumb-item active" aria-current="page">Data</li>
+                    <li
+                        class="breadcrumb-item active"
+                        aria-current="page"
+                    >
+                        Data
+                    </li>
                 </ol>
             </nav>
         </div>

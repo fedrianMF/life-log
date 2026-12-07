@@ -45,8 +45,9 @@ function closeToast() {
                 @keydown.esc.stop="closeToast"
             >
                 <div class="toast-header">
-                    <strong class="me-auto">Life Log demo</strong><small>Just now</small
-                    ><button
+                    <strong class="me-auto">Life Log demo</strong>
+                    <small>Just now</small>
+                    <button
                         ref="closeButton"
                         type="button"
                         class="btn-close app-tap-target ms-2"

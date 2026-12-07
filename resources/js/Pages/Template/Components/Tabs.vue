@@ -28,7 +28,11 @@ async function moveTab(direction) {
     <div class="card mb-4">
         <div class="card-header">Tabs</div>
         <div class="card-body">
-            <div class="nav nav-tabs" role="tablist" aria-label="Example tabs">
+            <div
+                class="nav nav-tabs"
+                role="tablist"
+                aria-label="Example tabs"
+            >
                 <button
                     v-for="tab in tabs"
                     :id="`demo-tab-${tab.id}`"

@@ -19,8 +19,15 @@ const openSection = ref('one');
     <div class="card mb-4">
         <div class="card-header">Accordion</div>
         <div class="card-body">
-            <div class="accordion" @keydown.esc="openSection = null">
-                <div v-for="section in sections" :key="section.id" class="accordion-item">
+            <div
+                class="accordion"
+                @keydown.esc="openSection = null"
+            >
+                <div
+                    v-for="section in sections"
+                    :key="section.id"
+                    class="accordion-item"
+                >
                     <h2 class="accordion-header">
                         <button
                             type="button"

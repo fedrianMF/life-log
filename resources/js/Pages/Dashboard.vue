@@ -17,7 +17,11 @@ defineOptions({ layout: AppLayout });
     </div>
 
     <div class="row g-4 mb-4">
-        <div v-for="widget in dashboardDemo.widgets" :key="widget.label" class="col-sm-6 col-xl-3">
+        <div
+            v-for="widget in dashboardDemo.widgets"
+            :key="widget.label"
+            class="col-sm-6 col-xl-3"
+        >
             <StatWidget :widget="widget" />
         </div>
     </div>
@@ -25,7 +29,11 @@ defineOptions({ layout: AppLayout });
     <ActivityOverview :activity="dashboardDemo.activity" />
 
     <div class="row g-4 mb-4">
-        <div v-for="summary in dashboardDemo.summaries" :key="summary.label" class="col-md-4">
+        <div
+            v-for="summary in dashboardDemo.summaries"
+            :key="summary.label"
+            class="col-md-4"
+        >
             <SummaryCard :summary="summary" />
         </div>
     </div>

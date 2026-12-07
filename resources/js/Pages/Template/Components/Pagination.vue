@@ -17,7 +17,10 @@ defineOptions({ layout: AppLayout });
             <nav aria-label="Pagination example">
                 <ul class="pagination">
                     <li class="page-item disabled"><span class="page-link">Previous</span></li>
-                    <li class="page-item active" aria-current="page">
+                    <li
+                        class="page-item active"
+                        aria-current="page"
+                    >
                         <span class="page-link">1</span>
                     </li>
                     <li class="page-item"><span class="page-link">2</span></li>
@@ -27,7 +30,10 @@ defineOptions({ layout: AppLayout });
             </nav>
             <nav aria-label="Small pagination example">
                 <ul class="pagination pagination-sm mb-0">
-                    <li class="page-item active" aria-current="page">
+                    <li
+                        class="page-item active"
+                        aria-current="page"
+                    >
                         <span class="page-link">1</span>
                     </li>
                     <li class="page-item"><span class="page-link">2</span></li>

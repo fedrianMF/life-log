@@ -22,15 +22,18 @@ defineOptions({ layout: AppLayout });
             </div>
         </div>
         <div class="col-md-6">
-            <div class="card h-100" aria-label="Loading example">
+            <div
+                class="card h-100"
+                aria-label="Loading example"
+            >
                 <div class="card-body">
                     <h2 class="card-title placeholder-glow">
                         <span class="placeholder col-6"></span>
                     </h2>
                     <p class="card-text placeholder-glow">
-                        <span class="placeholder col-7"></span
-                        ><span class="placeholder col-4"></span
-                        ><span class="placeholder col-5"></span>
+                        <span class="placeholder col-7"></span>
+                        <span class="placeholder col-4"></span>
+                        <span class="placeholder col-5"></span>
                     </p>
                     <span
                         class="btn btn-primary disabled placeholder col-6"

@@ -20,8 +20,9 @@ defineProps({
                     v-if="item.href && index !== items.length - 1"
                     :href="item.href"
                     class="app-tap-target"
-                    >{{ item.label }}</Link
                 >
+                    {{ item.label }}
+                </Link>
                 <span v-else>{{ item.label }}</span>
             </li>
         </ol>

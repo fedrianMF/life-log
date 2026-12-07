@@ -19,11 +19,18 @@ const bars = [
     <div class="card mb-4">
         <div class="card-header"><strong>Progress bars</strong></div>
         <div class="card-body d-grid gap-4">
-            <div v-for="bar in bars" :key="bar.label">
+            <div
+                v-for="bar in bars"
+                :key="bar.label"
+            >
                 <div class="d-flex justify-content-between mb-1">
-                    <span>{{ bar.label }}</span><span>{{ bar.value }}%</span>
+                    <span>{{ bar.label }}</span>
+                    <span>{{ bar.value }}%</span>
                 </div>
-                <div class="progress" :aria-label="bar.label">
+                <div
+                    class="progress"
+                    :aria-label="bar.label"
+                >
                     <div
                         class="progress-bar"
                         :class="`bg-${bar.color}`"
@@ -37,7 +44,10 @@ const bars = [
                     </div>
                 </div>
             </div>
-            <div class="progress-stacked" aria-label="Stacked progress example">
+            <div
+                class="progress-stacked"
+                aria-label="Stacked progress example"
+            >
                 <div
                     class="progress"
                     role="progressbar"

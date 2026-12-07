@@ -5,10 +5,22 @@ defineProps({
 </script>
 
 <template>
-    <section class="card mb-4" aria-labelledby="weekly-progress-heading">
-        <div class="card-header" id="weekly-progress-heading">Weekly activity</div>
+    <section
+        class="card mb-4"
+        aria-labelledby="weekly-progress-heading"
+    >
+        <div
+            class="card-header"
+            id="weekly-progress-heading"
+        >
+            Weekly activity
+        </div>
         <div class="card-body">
-            <div v-for="day in week" :key="day.day" class="progress-group mb-3">
+            <div
+                v-for="day in week"
+                :key="day.day"
+                class="progress-group mb-3"
+            >
                 <div class="progress-group-header d-flex justify-content-between">
                     <span class="text-body-secondary small">{{ day.day }}</span>
                     <span class="small">{{ day.count }} entries</span>

@@ -24,7 +24,10 @@ const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info'];
             >
                 A {{ color }} alert with an example message.
             </div>
-            <div class="alert alert-success mb-0" role="note">
+            <div
+                class="alert alert-success mb-0"
+                role="note"
+            >
                 <h2 class="h5 alert-heading">Well done!</h2>
                 <p class="mb-0">This alert has a heading and supporting text.</p>
             </div>

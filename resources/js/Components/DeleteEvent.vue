@@ -26,7 +26,10 @@ function deleteEvent() {
 </script>
 
 <template>
-    <section class="delete-entry card mt-4" aria-label="Delete entry">
+    <section
+        class="delete-entry card mt-4"
+        aria-label="Delete entry"
+    >
         <div class="card-body p-3 p-sm-4">
             <button
                 v-if="!isConfirming"
@@ -48,7 +51,12 @@ function deleteEvent() {
                 @keydown.esc="setConfirmation(false)"
             >
                 <div>
-                    <h2 id="delete-entry-title" class="h6 mb-1">Delete this entry?</h2>
+                    <h2
+                        id="delete-entry-title"
+                        class="h6 mb-1"
+                    >
+                        Delete this entry?
+                    </h2>
                     <p class="small text-body-secondary mb-0">Its photos will also be deleted.</p>
                 </div>
                 <div class="d-flex gap-2">
@@ -61,16 +69,34 @@ function deleteEvent() {
                     >
                         Keep it
                     </button>
-                    <button type="submit" class="btn btn-danger" :disabled="form.processing">
+                    <button
+                        type="submit"
+                        class="btn btn-danger"
+                        :disabled="form.processing"
+                    >
                         {{ form.processing ? 'Deleting…' : 'Delete entry' }}
                     </button>
                 </div>
-                <div v-if="form.hasErrors" class="text-danger small w-100" role="alert">
-                    <p v-for="(error, field) in form.errors" :key="field" class="mb-0">
+                <div
+                    v-if="form.hasErrors"
+                    class="text-danger small w-100"
+                    role="alert"
+                >
+                    <p
+                        v-for="(error, field) in form.errors"
+                        :key="field"
+                        class="mb-0"
+                    >
                         {{ error }}
                     </p>
                 </div>
-                <p v-if="form.recentlySuccessful" class="mb-0" role="status">Entry deleted.</p>
+                <p
+                    v-if="form.recentlySuccessful"
+                    class="mb-0"
+                    role="status"
+                >
+                    Entry deleted.
+                </p>
             </form>
         </div>
     </section>
@@ -80,8 +106,8 @@ function deleteEvent() {
 .delete-confirmation {
     display: flex;
     flex-wrap: wrap;
+    gap: 1rem;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
 }
 </style>

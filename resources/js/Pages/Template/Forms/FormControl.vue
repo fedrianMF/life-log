@@ -17,8 +17,13 @@ defineOptions({ layout: AppLayout });
                 <div class="card-header"><strong>Form control</strong></div>
                 <div class="card-body d-grid gap-3">
                     <div>
-                        <label class="form-label" for="demo-email">Email address</label
-                        ><input
+                        <label
+                            class="form-label"
+                            for="demo-email"
+                        >
+                            Email address
+                        </label>
+                        <input
                             id="demo-email"
                             class="form-control"
                             type="email"
@@ -26,12 +31,30 @@ defineOptions({ layout: AppLayout });
                         />
                     </div>
                     <div>
-                        <label class="form-label" for="demo-textarea">Example textarea</label
-                        ><textarea id="demo-textarea" class="form-control" rows="3"></textarea>
+                        <label
+                            class="form-label"
+                            for="demo-textarea"
+                        >
+                            Example textarea
+                        </label>
+                        <textarea
+                            id="demo-textarea"
+                            class="form-control"
+                            rows="3"
+                        ></textarea>
                     </div>
                     <div>
-                        <label class="form-label" for="demo-file">File input</label
-                        ><input id="demo-file" class="form-control" type="file" />
+                        <label
+                            class="form-label"
+                            for="demo-file"
+                        >
+                            File input
+                        </label>
+                        <input
+                            id="demo-file"
+                            class="form-control"
+                            type="file"
+                        />
                     </div>
                 </div>
             </div>
@@ -45,23 +68,27 @@ defineOptions({ layout: AppLayout });
                         type="text"
                         aria-label="Large input"
                         placeholder="Large input"
-                    /><input
+                    />
+                    <input
                         class="form-control"
                         type="text"
                         aria-label="Default input"
                         placeholder="Default input"
-                    /><input
+                    />
+                    <input
                         class="form-control form-control-sm"
                         type="text"
                         aria-label="Small input"
                         placeholder="Small input"
-                    /><input
+                    />
+                    <input
                         class="form-control"
                         type="text"
                         aria-label="Disabled input"
                         placeholder="Disabled input"
                         disabled
-                    /><input
+                    />
+                    <input
                         class="form-control"
                         type="text"
                         aria-label="Read only input"

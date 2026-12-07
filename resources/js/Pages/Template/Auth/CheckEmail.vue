@@ -8,14 +8,28 @@ defineOptions({ layout: GuestLayout });
 <template>
     <Head title="Check email" />
     <h1 class="h3 mb-3">Check your inbox</h1>
-    <div class="alert alert-info" role="note">Demo only. This page does not submit data.</div>
-    <form class="d-grid gap-3" @submit.prevent>
+    <div
+        class="alert alert-info"
+        role="note"
+    >
+        Demo only. This page does not submit data.
+    </div>
+    <form
+        class="d-grid gap-3"
+        @submit.prevent
+    >
         <p class="text-body-secondary mb-0">
             A confirmation message would appear in your inbox in a real application.
         </p>
-        <button type="submit" class="btn btn-primary w-100">Resend demo email</button>
+        <button
+            type="submit"
+            class="btn btn-primary w-100"
+        >
+            Resend demo email
+        </button>
     </form>
     <div class="d-flex flex-wrap gap-3 mt-4">
-        <Link href="/auth/login">Back to login</Link><Link href="/">Dashboard</Link>
+        <Link href="/auth/login">Back to login</Link>
+        <Link href="/">Dashboard</Link>
     </div>
 </template>

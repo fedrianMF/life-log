@@ -35,7 +35,11 @@ onBeforeUnmount(() => document.removeEventListener('click', handleOutside));
     <div class="card mb-4">
         <div class="card-header">Dropdown</div>
         <div class="card-body">
-            <div ref="root" class="dropdown" @keydown.esc.stop="close(true)">
+            <div
+                ref="root"
+                class="dropdown"
+                @keydown.esc.stop="close(true)"
+            >
                 <button
                     ref="toggle"
                     type="button"
@@ -54,18 +58,30 @@ onBeforeUnmount(() => document.removeEventListener('click', handleOutside));
                     :inert="!open"
                 >
                     <li>
-                        <button type="button" class="dropdown-item" @click="close(true)">
+                        <button
+                            type="button"
+                            class="dropdown-item"
+                            @click="close(true)"
+                        >
                             First action
                         </button>
                     </li>
                     <li>
-                        <button type="button" class="dropdown-item" @click="close(true)">
+                        <button
+                            type="button"
+                            class="dropdown-item"
+                            @click="close(true)"
+                        >
                             Second action
                         </button>
                     </li>
                     <li><hr class="dropdown-divider" /></li>
                     <li>
-                        <button type="button" class="dropdown-item" @click="close(true)">
+                        <button
+                            type="button"
+                            class="dropdown-item"
+                            @click="close(true)"
+                        >
                             Another action
                         </button>
                     </li>

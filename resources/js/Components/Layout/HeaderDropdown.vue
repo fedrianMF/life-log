@@ -54,7 +54,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div ref="root" class="nav-item dropdown" @keydown.esc="handleEscape">
+    <div
+        ref="root"
+        class="nav-item dropdown"
+        @keydown.esc="handleEscape"
+    >
         <button
             ref="toggle"
             type="button"

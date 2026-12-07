@@ -89,8 +89,15 @@ function summarizeEvent(event) {
 </script>
 
 <template>
-    <div v-if="groups.length" class="timeline">
-        <section v-for="group in groups" :key="group.date" class="timeline-day">
+    <div
+        v-if="groups.length"
+        class="timeline"
+    >
+        <section
+            v-for="group in groups"
+            :key="group.date"
+            class="timeline-day"
+        >
             <h2 class="timeline-day-heading">{{ group.label }}</h2>
             <div class="timeline-list card list-group list-group-flush">
                 <Link
@@ -99,20 +106,37 @@ function summarizeEvent(event) {
                     :href="`/events/${event.id}/edit`"
                     class="timeline-row list-group-item list-group-item-action"
                 >
-                    <span class="event-type-icon" :class="`event-type-${event.type.slug}`">
-                        <Icon :name="event.type.slug" :size="24" />
+                    <span
+                        class="event-type-icon"
+                        :class="`event-type-${event.type.slug}`"
+                    >
+                        <Icon
+                            :name="event.type.slug"
+                            :size="24"
+                        />
                     </span>
                     <span class="timeline-row-content">
                         <span class="timeline-row-heading">
                             <strong>{{ event.type.name }}</strong>
-                            <time class="timeline-row-time" :datetime="event.started_at">{{
-                                event.localTime
-                            }}</time>
+                            <time
+                                class="timeline-row-time"
+                                :datetime="event.started_at"
+                            >
+                                {{ event.localTime }}
+                            </time>
                         </span>
-                        <span v-if="summarizeEvent(event)" class="timeline-summary">{{
-                            summarizeEvent(event)
-                        }}</span>
-                        <span v-if="event.notes" class="timeline-notes">{{ event.notes }}</span>
+                        <span
+                            v-if="summarizeEvent(event)"
+                            class="timeline-summary"
+                        >
+                            {{ summarizeEvent(event) }}
+                        </span>
+                        <span
+                            v-if="event.notes"
+                            class="timeline-notes"
+                        >
+                            {{ event.notes }}
+                        </span>
                         <span
                             v-if="event.attachments.length"
                             class="timeline-photos photo-preview-grid"
@@ -131,19 +155,40 @@ function summarizeEvent(event) {
             </div>
         </section>
 
-        <div v-if="events.next_page_url" class="text-center mt-4">
-            <Link :href="events.next_page_url" class="btn btn-outline-primary"
-                >Load older entries</Link
+        <div
+            v-if="events.next_page_url"
+            class="text-center mt-4"
+        >
+            <Link
+                :href="events.next_page_url"
+                class="btn btn-outline-primary"
             >
+                Load older entries
+            </Link>
         </div>
     </div>
 
-    <section v-else class="timeline-empty card" aria-labelledby="empty-title">
+    <section
+        v-else
+        class="timeline-empty card"
+        aria-labelledby="empty-title"
+    >
         <div class="card-body p-4 p-sm-5">
-            <span class="timeline-empty-icon" aria-hidden="true"
-                ><Icon name="notes" :size="34"
-            /></span>
-            <h2 id="empty-title" class="h4 mt-3 mb-1">Start your timeline</h2>
+            <span
+                class="timeline-empty-icon"
+                aria-hidden="true"
+            >
+                <Icon
+                    name="notes"
+                    :size="34"
+                />
+            </span>
+            <h2
+                id="empty-title"
+                class="h4 mt-3 mb-1"
+            >
+                Start your timeline
+            </h2>
             <p class="text-body-secondary mb-4">
                 Choose what happened. Most entries take just a few taps.
             </p>
@@ -154,14 +199,20 @@ function summarizeEvent(event) {
                     :href="`/events/create?type=${eventType.slug}`"
                     class="capture-type-button card text-decoration-none"
                 >
-                    <span class="event-type-icon" :class="`event-type-${eventType.slug}`">
-                        <Icon :name="eventType.slug" :size="28" />
+                    <span
+                        class="event-type-icon"
+                        :class="`event-type-${eventType.slug}`"
+                    >
+                        <Icon
+                            :name="eventType.slug"
+                            :size="28"
+                        />
                     </span>
                     <span>
                         <strong class="d-block">{{ eventType.name }}</strong>
-                        <small class="capture-type-description">{{
-                            eventTypeDescriptions[eventType.slug]
-                        }}</small>
+                        <small class="capture-type-description">
+                            {{ eventTypeDescriptions[eventType.slug] }}
+                        </small>
                     </span>
                 </Link>
             </div>
@@ -172,14 +223,14 @@ function summarizeEvent(event) {
 <style scoped>
 .timeline-empty-icon {
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    flex: 0 0 auto;
     width: 3rem;
     height: 3rem;
-    border-radius: var(--cui-border-radius-lg);
     color: var(--cui-primary);
     background: var(--cui-primary-bg-subtle);
+    border-radius: var(--cui-border-radius-lg);
 }
 
 .timeline-empty {
@@ -194,9 +245,9 @@ function summarizeEvent(event) {
 
 .timeline-day-heading {
     margin: 0 0 0.625rem;
-    color: var(--cui-secondary-color);
     font-size: 0.875rem;
     font-weight: 700;
+    color: var(--cui-secondary-color);
 }
 
 .timeline-list {
@@ -204,43 +255,43 @@ function summarizeEvent(event) {
 }
 
 .timeline-row {
-    min-height: 5.25rem;
     display: flex;
     gap: 0.875rem;
+    min-height: 5.25rem;
     padding: 1rem;
     color: var(--cui-body-color);
     text-decoration: none;
 }
 
 .timeline-row-content {
-    min-width: 0;
     flex: 1;
+    min-width: 0;
 }
 
 .timeline-row-heading {
     display: flex;
-    justify-content: space-between;
     gap: 1rem;
+    justify-content: space-between;
 }
 
 .timeline-row-time {
     flex: 0 0 auto;
-    color: var(--cui-secondary-color);
     font-size: 0.875rem;
+    color: var(--cui-secondary-color);
 }
 
 .timeline-summary,
 .timeline-notes {
     display: block;
-    overflow: hidden;
     margin-top: 0.2rem;
+    overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .timeline-notes {
-    color: var(--cui-secondary-color);
     font-size: 0.875rem;
+    color: var(--cui-secondary-color);
 }
 
 .timeline-photos {

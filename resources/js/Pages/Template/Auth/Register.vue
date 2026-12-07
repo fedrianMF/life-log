@@ -8,11 +8,24 @@ defineOptions({ layout: GuestLayout });
 <template>
     <Head title="Demo registration" />
     <h1 class="h3 mb-3">Create an account</h1>
-    <div class="alert alert-info" role="note">Demo only. This page does not submit data.</div>
-    <form class="d-grid gap-3" @submit.prevent>
+    <div
+        class="alert alert-info"
+        role="note"
+    >
+        Demo only. This page does not submit data.
+    </div>
+    <form
+        class="d-grid gap-3"
+        @submit.prevent
+    >
         <div>
-            <label class="form-label" for="demo-register-name">Name</label
-            ><input
+            <label
+                class="form-label"
+                for="demo-register-name"
+            >
+                Name
+            </label>
+            <input
                 id="demo-register-name"
                 class="form-control"
                 type="text"
@@ -20,8 +33,13 @@ defineOptions({ layout: GuestLayout });
             />
         </div>
         <div>
-            <label class="form-label" for="demo-register-email">Email address</label
-            ><input
+            <label
+                class="form-label"
+                for="demo-register-email"
+            >
+                Email address
+            </label>
+            <input
                 id="demo-register-email"
                 class="form-control"
                 type="email"
@@ -29,17 +47,28 @@ defineOptions({ layout: GuestLayout });
             />
         </div>
         <div>
-            <label class="form-label" for="demo-register-password">Password</label
-            ><input
+            <label
+                class="form-label"
+                for="demo-register-password"
+            >
+                Password
+            </label>
+            <input
                 id="demo-register-password"
                 class="form-control"
                 type="password"
                 placeholder="Password"
             />
         </div>
-        <button type="submit" class="btn btn-primary w-100">Create account</button>
+        <button
+            type="submit"
+            class="btn btn-primary w-100"
+        >
+            Create account
+        </button>
     </form>
     <div class="d-flex flex-wrap gap-3 mt-4">
-        <Link href="/auth/login">Back to login</Link><Link href="/">Dashboard</Link>
+        <Link href="/auth/login">Back to login</Link>
+        <Link href="/">Dashboard</Link>
     </div>
 </template>

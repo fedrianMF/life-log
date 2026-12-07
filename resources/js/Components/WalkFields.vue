@@ -15,7 +15,12 @@ const steps = defineModel('steps');
 <template>
     <div class="row g-3 mb-3">
         <div class="col-6">
-            <label for="distance" class="form-label">Distance (km)</label>
+            <label
+                for="distance"
+                class="form-label"
+            >
+                Distance (km)
+            </label>
             <input
                 id="distance"
                 v-model="distanceKm"
@@ -41,7 +46,12 @@ const steps = defineModel('steps');
             </div>
         </div>
         <div class="col-6">
-            <label for="steps" class="form-label">Steps</label>
+            <label
+                for="steps"
+                class="form-label"
+            >
+                Steps
+            </label>
             <input
                 id="steps"
                 v-model="steps"
@@ -55,7 +65,11 @@ const steps = defineModel('steps');
                 :aria-describedby="errors['data.steps'] ? 'data-steps-error' : undefined"
                 @input="emit('clear-error', 'data.steps')"
             />
-            <div v-if="errors['data.steps']" id="data-steps-error" class="invalid-feedback">
+            <div
+                v-if="errors['data.steps']"
+                id="data-steps-error"
+                class="invalid-feedback"
+            >
                 {{ errors['data.steps'] }}
             </div>
         </div>

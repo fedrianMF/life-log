@@ -43,10 +43,31 @@ const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info'];
     <div class="card mb-4">
         <div class="card-header"><strong>Sizes and states</strong></div>
         <div class="card-body d-flex flex-wrap align-items-center gap-2">
-            <button type="button" class="btn btn-primary btn-lg app-tap-target">Large</button
-            ><button type="button" class="btn btn-primary app-tap-target">Default</button
-            ><button type="button" class="btn btn-primary btn-sm app-tap-target">Small</button
-            ><button type="button" class="btn btn-primary app-tap-target" disabled>Disabled</button>
+            <button
+                type="button"
+                class="btn btn-primary btn-lg app-tap-target"
+            >
+                Large
+            </button>
+            <button
+                type="button"
+                class="btn btn-primary app-tap-target"
+            >
+                Default
+            </button>
+            <button
+                type="button"
+                class="btn btn-primary btn-sm app-tap-target"
+            >
+                Small
+            </button>
+            <button
+                type="button"
+                class="btn btn-primary app-tap-target"
+                disabled
+            >
+                Disabled
+            </button>
         </div>
     </div>
 </template>

@@ -18,8 +18,18 @@ defineOptions({ layout: AppLayout });
                 <ul class="list-group list-group-flush">
                     <li class="list-group-item">First item</li>
                     <li class="list-group-item">Second item</li>
-                    <li class="list-group-item active" aria-current="true">Active item</li>
-                    <li class="list-group-item disabled" aria-disabled="true">Disabled item</li>
+                    <li
+                        class="list-group-item active"
+                        aria-current="true"
+                    >
+                        Active item
+                    </li>
+                    <li
+                        class="list-group-item disabled"
+                        aria-disabled="true"
+                    >
+                        Disabled item
+                    </li>
                 </ul>
             </div>
         </div>

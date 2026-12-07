@@ -48,7 +48,12 @@ watch(
                 @click="emit('close')"
             >
                 <span class="sidebar-brand-full fw-semibold fs-4">Life Log</span>
-                <span class="sidebar-brand-narrow fw-semibold fs-4" aria-hidden="true">LL</span>
+                <span
+                    class="sidebar-brand-narrow fw-semibold fs-4"
+                    aria-hidden="true"
+                >
+                    LL
+                </span>
             </Link>
             <button
                 ref="closeButton"
@@ -59,10 +64,21 @@ watch(
             ></button>
         </div>
 
-        <nav class="sidebar-nav" aria-label="Primary navigation">
+        <nav
+            class="sidebar-nav"
+            aria-label="Primary navigation"
+        >
             <ul class="nav flex-column flex-nowrap">
-                <template v-for="entry in navigation" :key="entry.label">
-                    <li v-if="entry.type === 'title'" class="nav-title">{{ entry.label }}</li>
+                <template
+                    v-for="entry in navigation"
+                    :key="entry.label"
+                >
+                    <li
+                        v-if="entry.type === 'title'"
+                        class="nav-title"
+                    >
+                        {{ entry.label }}
+                    </li>
                     <li
                         v-else-if="entry.type === 'group'"
                         class="nav-group"
@@ -75,7 +91,11 @@ watch(
                             :aria-controls="`nav-group-${entry.label.toLowerCase()}`"
                             @click="toggleGroup(entry.label)"
                         >
-                            <Icon :name="entry.icon" class="nav-icon" :size="20" />
+                            <Icon
+                                :name="entry.icon"
+                                class="nav-icon"
+                                :size="20"
+                            />
                             {{ entry.label }}
                         </button>
                         <ul
@@ -83,7 +103,11 @@ watch(
                             class="nav-group-items compact"
                             :inert="!expandedGroups.has(entry.label)"
                         >
-                            <li v-for="item in entry.items" :key="item.label" class="nav-item">
+                            <li
+                                v-for="item in entry.items"
+                                :key="item.label"
+                                class="nav-item"
+                            >
                                 <a
                                     v-if="item.disabled"
                                     href="#"
@@ -92,16 +116,17 @@ watch(
                                     tabindex="-1"
                                     @click.prevent
                                 >
-                                    <span class="nav-icon"
-                                        ><span class="nav-icon-bullet"></span
-                                    ></span>
+                                    <span class="nav-icon">
+                                        <span class="nav-icon-bullet"></span>
+                                    </span>
                                     {{ item.label }}
                                     <span
                                         v-if="item.badge"
                                         class="badge badge-sm ms-auto"
                                         :class="item.badge === 'PRO' ? 'bg-danger' : 'bg-success'"
-                                        >{{ item.badge }}</span
                                     >
+                                        {{ item.badge }}
+                                    </span>
                                 </a>
                                 <Link
                                     v-else
@@ -111,20 +136,24 @@ watch(
                                     :aria-current="item.href === currentPath ? 'page' : undefined"
                                     @click="emit('close')"
                                 >
-                                    <span class="nav-icon"
-                                        ><span class="nav-icon-bullet"></span
-                                    ></span>
+                                    <span class="nav-icon">
+                                        <span class="nav-icon-bullet"></span>
+                                    </span>
                                     {{ item.label }}
                                     <span
                                         v-if="item.badge"
                                         class="badge badge-sm bg-success ms-auto"
-                                        >{{ item.badge }}</span
                                     >
+                                        {{ item.badge }}
+                                    </span>
                                 </Link>
                             </li>
                         </ul>
                     </li>
-                    <li v-else class="nav-item">
+                    <li
+                        v-else
+                        class="nav-item"
+                    >
                         <a
                             v-if="entry.disabled"
                             href="#"
@@ -133,14 +162,19 @@ watch(
                             tabindex="-1"
                             @click.prevent
                         >
-                            <Icon :name="entry.icon" class="nav-icon" :size="20" />
+                            <Icon
+                                :name="entry.icon"
+                                class="nav-icon"
+                                :size="20"
+                            />
                             {{ entry.label }}
                             <span
                                 v-if="entry.badge"
                                 class="badge badge-sm ms-auto"
                                 :class="entry.badge === 'PRO' ? 'bg-danger' : 'bg-info'"
-                                >{{ entry.badge }}</span
                             >
+                                {{ entry.badge }}
+                            </span>
                         </a>
                         <Link
                             v-else
@@ -150,11 +184,18 @@ watch(
                             :aria-current="entry.href === currentPath ? 'page' : undefined"
                             @click="emit('close')"
                         >
-                            <Icon :name="entry.icon" class="nav-icon" :size="20" />
+                            <Icon
+                                :name="entry.icon"
+                                class="nav-icon"
+                                :size="20"
+                            />
                             {{ entry.label }}
-                            <span v-if="entry.badge" class="badge badge-sm bg-info ms-auto">{{
-                                entry.badge
-                            }}</span>
+                            <span
+                                v-if="entry.badge"
+                                class="badge badge-sm bg-info ms-auto"
+                            >
+                                {{ entry.badge }}
+                            </span>
                         </Link>
                     </li>
                 </template>
@@ -185,10 +226,10 @@ watch(
 <style scoped>
 .sidebar-backdrop {
     position: fixed;
-    z-index: 1030;
     inset: 0;
-    border: 0;
+    z-index: 1030;
     background: var(--cui-backdrop-bg);
+    border: 0;
     opacity: var(--cui-backdrop-opacity);
 }
 

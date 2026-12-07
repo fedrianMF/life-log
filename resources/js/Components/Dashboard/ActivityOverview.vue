@@ -11,14 +11,26 @@ const currentActivity = computed(() => props.activity[selectedRange.value]);
 </script>
 
 <template>
-    <section class="card mb-4" aria-labelledby="activity-heading">
+    <section
+        class="card mb-4"
+        aria-labelledby="activity-heading"
+    >
         <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
                 <div>
-                    <h2 id="activity-heading" class="h4 card-title mb-0">Activity</h2>
+                    <h2
+                        id="activity-heading"
+                        class="h4 card-title mb-0"
+                    >
+                        Activity
+                    </h2>
                     <div class="small text-body-secondary">{{ currentActivity.period }}</div>
                 </div>
-                <div class="btn-group" role="group" aria-label="Activity range">
+                <div
+                    class="btn-group"
+                    role="group"
+                    aria-label="Activity range"
+                >
                     <button
                         v-for="range in ranges"
                         :key="range"
@@ -32,7 +44,10 @@ const currentActivity = computed(() => props.activity[selectedRange.value]);
                     </button>
                 </div>
             </div>
-            <ul class="list-group list-group-flush" aria-live="polite">
+            <ul
+                class="list-group list-group-flush"
+                aria-live="polite"
+            >
                 <li
                     v-for="row in currentActivity.rows"
                     :key="row.label"

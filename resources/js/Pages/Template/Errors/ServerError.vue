@@ -14,6 +14,11 @@ defineOptions({ layout: GuestLayout });
             This is a static error page example. No server error occurred.
         </p>
         <p class="small text-body-secondary">Demo only</p>
-        <Link href="/" class="btn btn-primary">Back to dashboard</Link>
+        <Link
+            href="/"
+            class="btn btn-primary"
+        >
+            Back to dashboard
+        </Link>
     </div>
 </template>

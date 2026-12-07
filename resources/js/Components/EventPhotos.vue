@@ -126,20 +126,39 @@ onBeforeUnmount(() => {
 
 <template>
     <div class="mb-4">
-        <span ref="photoHeading" class="form-label d-block" tabindex="-1">Photos</span>
+        <span
+            ref="photoHeading"
+            class="form-label d-block"
+            tabindex="-1"
+        >
+            Photos
+        </span>
         <div
             v-if="visibleExistingPhotos.length || newPhotoPreviews.length"
             class="photo-preview-grid mb-2"
         >
-            <div v-for="photo in visibleExistingPhotos" :key="photo.id" class="photo-preview">
-                <img class="event-photo" :src="photo.url" alt="Event attachment" />
+            <div
+                v-for="photo in visibleExistingPhotos"
+                :key="photo.id"
+                class="photo-preview"
+            >
+                <img
+                    class="event-photo"
+                    :src="photo.url"
+                    alt="Event attachment"
+                />
                 <button
                     type="button"
                     class="photo-remove app-tap-target"
                     aria-label="Remove photo"
                     @click="removeExistingPhoto(photo.id)"
                 >
-                    <span class="photo-remove-icon" aria-hidden="true">×</span>
+                    <span
+                        class="photo-remove-icon"
+                        aria-hidden="true"
+                    >
+                        ×
+                    </span>
                 </button>
             </div>
             <div
@@ -147,14 +166,23 @@ onBeforeUnmount(() => {
                 :key="previewUrl"
                 class="photo-preview"
             >
-                <img class="event-photo" :src="previewUrl" alt="New attachment preview" />
+                <img
+                    class="event-photo"
+                    :src="previewUrl"
+                    alt="New attachment preview"
+                />
                 <button
                     type="button"
                     class="photo-remove app-tap-target"
                     aria-label="Remove photo"
                     @click="removeNewPhoto(index)"
                 >
-                    <span class="photo-remove-icon" aria-hidden="true">×</span>
+                    <span
+                        class="photo-remove-icon"
+                        aria-hidden="true"
+                    >
+                        ×
+                    </span>
                 </button>
             </div>
         </div>
@@ -177,7 +205,10 @@ onBeforeUnmount(() => {
             :disabled="isPreparingPhotos"
             @click="photoInputElement.click()"
         >
-            <Icon name="camera" :size="20" />
+            <Icon
+                name="camera"
+                :size="20"
+            />
             Add photo
         </button>
         <div
@@ -196,8 +227,8 @@ onBeforeUnmount(() => {
 <style scoped>
 .photo-button {
     display: inline-flex;
-    align-items: center;
     gap: 0.5rem;
+    align-items: center;
 }
 
 .photo-preview {
@@ -208,9 +239,9 @@ onBeforeUnmount(() => {
     position: absolute;
     inset-block-start: -0.5rem;
     inset-inline-end: -0.5rem;
-    border: 0;
     padding: 0;
     background: transparent;
+    border: 0;
 }
 
 .photo-remove-icon {
@@ -218,11 +249,11 @@ onBeforeUnmount(() => {
     place-items: center;
     inline-size: 2rem;
     block-size: 2rem;
-    border: calc(3 * var(--cui-border-width)) solid var(--cui-body-bg);
-    border-radius: var(--cui-border-radius-pill);
-    color: var(--cui-white);
-    background: var(--cui-danger);
     font-size: 1.25rem;
     line-height: 1;
+    color: var(--cui-white);
+    background: var(--cui-danger);
+    border: calc(3 * var(--cui-border-width)) solid var(--cui-body-bg);
+    border-radius: var(--cui-border-radius-pill);
 }
 </style>

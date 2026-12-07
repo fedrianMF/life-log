@@ -71,6 +71,7 @@ Before finishing a frontend task, run and report:
 
 ```bash
 npm run format          # or npm run format:check to only check
+npm run lint:css
 npm run build
 ```
 

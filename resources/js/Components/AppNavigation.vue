@@ -44,7 +44,12 @@ watch(
                 @click="emit('close')"
             >
                 <span class="sidebar-brand-full fw-semibold fs-4">Life Log</span>
-                <span class="sidebar-brand-narrow fw-semibold fs-4" aria-hidden="true">LL</span>
+                <span
+                    class="sidebar-brand-narrow fw-semibold fs-4"
+                    aria-hidden="true"
+                >
+                    LL
+                </span>
             </Link>
             <button
                 type="button"
@@ -54,9 +59,16 @@ watch(
             ></button>
         </div>
 
-        <nav class="sidebar-nav" aria-label="Primary navigation">
+        <nav
+            class="sidebar-nav"
+            aria-label="Primary navigation"
+        >
             <ul class="nav flex-column flex-nowrap">
-                <li v-for="item in navItems" :key="item.label" class="nav-item w-100">
+                <li
+                    v-for="item in navItems"
+                    :key="item.label"
+                    class="nav-item w-100"
+                >
                     <Link
                         v-if="item.href"
                         :href="item.href"
@@ -65,7 +77,10 @@ watch(
                         :aria-current="item.href === currentPath ? 'page' : undefined"
                         @click="emit('close')"
                     >
-                        <Icon :name="item.icon" class="nav-icon" />
+                        <Icon
+                            :name="item.icon"
+                            class="nav-icon"
+                        />
                         {{ item.label }}
                     </Link>
                     <button
@@ -74,7 +89,10 @@ watch(
                         class="nav-link app-navigation-link app-navigation-placeholder w-100"
                         disabled
                     >
-                        <Icon :name="item.icon" class="nav-icon" />
+                        <Icon
+                            :name="item.icon"
+                            class="nav-icon"
+                        />
                         {{ item.label }}
                     </button>
                 </li>
@@ -93,8 +111,15 @@ watch(
 
     <slot />
 
-    <nav class="mobile-navigation d-lg-none" aria-label="Mobile navigation" :inert="sidebarOpen">
-        <template v-for="item in navItems" :key="item.label">
+    <nav
+        class="mobile-navigation d-lg-none"
+        aria-label="Mobile navigation"
+        :inert="sidebarOpen"
+    >
+        <template
+            v-for="item in navItems"
+            :key="item.label"
+        >
             <Link
                 v-if="item.href"
                 :href="item.href"
@@ -105,10 +130,19 @@ watch(
                 }"
                 :aria-current="item.href === currentPath ? 'page' : undefined"
             >
-                <span v-if="item.icon === 'plus'" class="mobile-navigation-capture-icon">
-                    <Icon name="plus" :size="30" />
+                <span
+                    v-if="item.icon === 'plus'"
+                    class="mobile-navigation-capture-icon"
+                >
+                    <Icon
+                        name="plus"
+                        :size="30"
+                    />
                 </span>
-                <Icon v-else :name="item.icon" />
+                <Icon
+                    v-else
+                    :name="item.icon"
+                />
                 <span>{{ item.label }}</span>
             </Link>
             <button
@@ -131,39 +165,39 @@ watch(
 
 .sidebar-backdrop {
     position: fixed;
-    z-index: 1030;
     inset: 0;
-    border: 0;
+    z-index: 1030;
     background: var(--cui-backdrop-bg);
+    border: 0;
     opacity: var(--cui-backdrop-opacity);
 }
 
 .mobile-navigation {
     position: fixed;
-    z-index: 1025;
-    inset-inline: 0;
     inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 1025;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     align-items: end;
     min-height: var(--ll-mobile-nav-height);
     padding-block-end: env(safe-area-inset-bottom);
-    border-top: var(--cui-border-width) solid var(--cui-border-color);
     background: var(--cui-body-bg);
+    border-top: var(--cui-border-width) solid var(--cui-border-color);
     box-shadow: var(--cui-box-shadow-sm);
 }
 
 .mobile-navigation-item {
-    min-width: 0;
-    min-height: var(--ll-mobile-nav-height);
     display: flex;
     flex-direction: column;
+    gap: 0.2rem;
     align-items: center;
     justify-content: center;
-    gap: 0.2rem;
-    color: var(--cui-secondary-color);
+    min-width: 0;
+    min-height: var(--ll-mobile-nav-height);
     font-size: 0.75rem;
     font-weight: 600;
+    color: var(--cui-secondary-color);
     text-decoration: none;
 }
 
@@ -177,16 +211,16 @@ watch(
 }
 
 .mobile-navigation-capture-icon {
-    width: 3.5rem;
-    height: 3.5rem;
-    margin-top: -1.5rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: calc(3 * var(--cui-border-width)) solid var(--cui-body-bg);
-    border-radius: 50%;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-top: -1.5rem;
     color: var(--cui-white);
     background: var(--cui-primary);
+    border: calc(3 * var(--cui-border-width)) solid var(--cui-body-bg);
+    border-radius: 50%;
     box-shadow: var(--cui-box-shadow-sm);
 }
 
@@ -196,8 +230,8 @@ watch(
 
 .app-navigation-placeholder,
 .mobile-navigation-placeholder {
-    border: 0;
     background: transparent;
+    border: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

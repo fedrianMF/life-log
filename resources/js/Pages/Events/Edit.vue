@@ -14,7 +14,10 @@ defineProps({
 <template>
     <Head title="Edit entry" />
 
-    <EventForm :key="event.id" :event="event">
+    <EventForm
+        :key="event.id"
+        :event="event"
+    >
         <DeleteEvent :event-id="event.id" />
     </EventForm>
 </template>

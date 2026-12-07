@@ -12,6 +12,11 @@ defineOptions({ layout: GuestLayout });
         <h1 class="h3 mb-3">Page not found</h1>
         <p class="text-body-secondary">The page you are looking for was not found.</p>
         <p class="small text-body-secondary">Demo only</p>
-        <Link href="/" class="btn btn-primary">Back to dashboard</Link>
+        <Link
+            href="/"
+            class="btn btn-primary"
+        >
+            Back to dashboard
+        </Link>
     </div>
 </template>

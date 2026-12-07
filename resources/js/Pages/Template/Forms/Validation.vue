@@ -14,28 +14,49 @@ defineOptions({ layout: AppLayout });
     <div class="card mb-4">
         <div class="card-header"><strong>Validation states</strong></div>
         <div class="card-body">
-            <form class="row g-3" @submit.prevent>
+            <form
+                class="row g-3"
+                @submit.prevent
+            >
                 <div class="col-md-6">
-                    <label class="form-label" for="demo-valid">Valid field</label
-                    ><input
+                    <label
+                        class="form-label"
+                        for="demo-valid"
+                    >
+                        Valid field
+                    </label>
+                    <input
                         id="demo-valid"
                         class="form-control is-valid"
                         type="text"
                         value="Demo value"
                         aria-describedby="demo-valid-feedback"
                     />
-                    <div id="demo-valid-feedback" class="valid-feedback">Looks good.</div>
+                    <div
+                        id="demo-valid-feedback"
+                        class="valid-feedback"
+                    >
+                        Looks good.
+                    </div>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label" for="demo-invalid">Invalid field</label
-                    ><input
+                    <label
+                        class="form-label"
+                        for="demo-invalid"
+                    >
+                        Invalid field
+                    </label>
+                    <input
                         id="demo-invalid"
                         class="form-control is-invalid"
                         type="text"
                         aria-invalid="true"
                         aria-describedby="demo-invalid-feedback"
                     />
-                    <div id="demo-invalid-feedback" class="invalid-feedback">
+                    <div
+                        id="demo-invalid-feedback"
+                        class="invalid-feedback"
+                    >
                         Please provide a value.
                     </div>
                 </div>
@@ -45,13 +66,20 @@ defineOptions({ layout: AppLayout });
                             id="demo-validation-check"
                             class="form-check-input"
                             type="checkbox"
-                        /><label class="form-check-label" for="demo-validation-check"
-                            >Agree to the example terms</label
+                        />
+                        <label
+                            class="form-check-label"
+                            for="demo-validation-check"
                         >
+                            Agree to the example terms
+                        </label>
                     </div>
                 </div>
                 <div class="col-12">
-                    <button type="submit" class="btn btn-primary app-tap-target">
+                    <button
+                        type="submit"
+                        class="btn btn-primary app-tap-target"
+                    >
                         Demo submit
                     </button>
                 </div>

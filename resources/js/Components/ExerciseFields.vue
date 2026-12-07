@@ -14,7 +14,12 @@ const intensity = defineModel('intensity');
 
 <template>
     <div class="mb-3">
-        <label for="exercise-kind" class="form-label">Activity</label>
+        <label
+            for="exercise-kind"
+            class="form-label"
+        >
+            Activity
+        </label>
         <input
             id="exercise-kind"
             v-model="kind"
@@ -28,12 +33,21 @@ const intensity = defineModel('intensity');
             placeholder="Strength, cycling, yoga…"
             required
         />
-        <div v-if="errors['data.kind']" id="data-kind-error" class="invalid-feedback">
+        <div
+            v-if="errors['data.kind']"
+            id="data-kind-error"
+            class="invalid-feedback"
+        >
             {{ errors['data.kind'] }}
         </div>
     </div>
     <div class="mb-3">
-        <label for="intensity" class="form-label">Intensity</label>
+        <label
+            for="intensity"
+            class="form-label"
+        >
+            Intensity
+        </label>
         <select
             id="intensity"
             v-model="intensity"
@@ -48,7 +62,11 @@ const intensity = defineModel('intensity');
             <option value="medium">Medium</option>
             <option value="high">High</option>
         </select>
-        <div v-if="errors['data.intensity']" id="data-intensity-error" class="invalid-feedback">
+        <div
+            v-if="errors['data.intensity']"
+            id="data-intensity-error"
+            class="invalid-feedback"
+        >
             {{ errors['data.intensity'] }}
         </div>
     </div>

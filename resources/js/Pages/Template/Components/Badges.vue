@@ -15,16 +15,24 @@ const colors = ['primary', 'secondary', 'success', 'danger', 'warning', 'info'];
     <div class="card mb-4">
         <div class="card-header"><strong>Badges</strong></div>
         <div class="card-body d-grid gap-4">
-            <h2 class="h4">Example heading <span class="badge bg-primary">New</span></h2>
+            <h2 class="h4">
+                Example heading
+                <span class="badge bg-primary">New</span>
+            </h2>
             <div class="d-flex flex-wrap gap-2">
-                <span v-for="color in colors" :key="color" class="badge" :class="`bg-${color}`">{{
-                    color
-                }}</span>
+                <span
+                    v-for="color in colors"
+                    :key="color"
+                    class="badge"
+                    :class="`bg-${color}`"
+                >
+                    {{ color }}
+                </span>
             </div>
             <div class="d-flex flex-wrap gap-2">
-                <span class="badge rounded-pill bg-primary">Primary pill</span
-                ><span class="badge rounded-pill bg-success">Success pill</span
-                ><span class="badge rounded-pill bg-danger">Danger pill</span>
+                <span class="badge rounded-pill bg-primary">Primary pill</span>
+                <span class="badge rounded-pill bg-success">Success pill</span>
+                <span class="badge rounded-pill bg-danger">Danger pill</span>
             </div>
         </div>
     </div>

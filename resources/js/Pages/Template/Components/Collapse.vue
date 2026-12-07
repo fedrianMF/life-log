@@ -23,7 +23,12 @@ const expanded = ref(false);
             >
                 Toggle content
             </button>
-            <div id="demo-collapse" class="collapse" :class="{ show: expanded }" v-show="expanded">
+            <div
+                id="demo-collapse"
+                class="collapse"
+                :class="{ show: expanded }"
+                v-show="expanded"
+            >
                 <div class="card card-body">This is a collapsible CoreUI card.</div>
             </div>
         </div>

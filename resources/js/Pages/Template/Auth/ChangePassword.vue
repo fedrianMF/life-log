@@ -8,11 +8,24 @@ defineOptions({ layout: GuestLayout });
 <template>
     <Head title="Change password" />
     <h1 class="h3 mb-3">Choose a new password</h1>
-    <div class="alert alert-info" role="note">Demo only. This page does not submit data.</div>
-    <form class="d-grid gap-3" @submit.prevent>
+    <div
+        class="alert alert-info"
+        role="note"
+    >
+        Demo only. This page does not submit data.
+    </div>
+    <form
+        class="d-grid gap-3"
+        @submit.prevent
+    >
         <div>
-            <label class="form-label" for="demo-change-password">New password</label
-            ><input
+            <label
+                class="form-label"
+                for="demo-change-password"
+            >
+                New password
+            </label>
+            <input
                 id="demo-change-password"
                 class="form-control"
                 type="password"
@@ -20,18 +33,28 @@ defineOptions({ layout: GuestLayout });
             />
         </div>
         <div>
-            <label class="form-label" for="demo-change-confirm">Confirm password</label
-            ><input
+            <label
+                class="form-label"
+                for="demo-change-confirm"
+            >
+                Confirm password
+            </label>
+            <input
                 id="demo-change-confirm"
                 class="form-control"
                 type="password"
                 placeholder="Confirm password"
             />
         </div>
-        <button type="submit" class="btn btn-primary w-100">Change password</button>
+        <button
+            type="submit"
+            class="btn btn-primary w-100"
+        >
+            Change password
+        </button>
     </form>
     <div class="d-flex flex-wrap gap-3 mt-4">
-        <Link href="/template/auth/password-changed">View success example</Link
-        ><Link href="/">Dashboard</Link>
+        <Link href="/template/auth/password-changed">View success example</Link>
+        <Link href="/">Dashboard</Link>
     </div>
 </template>

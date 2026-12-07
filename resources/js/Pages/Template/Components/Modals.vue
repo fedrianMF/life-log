@@ -63,7 +63,12 @@ function handleTab(event) {
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2 id="demo-modal-title" class="modal-title h5">Demo modal</h2>
+                    <h2
+                        id="demo-modal-title"
+                        class="modal-title h5"
+                    >
+                        Demo modal
+                    </h2>
                     <button
                         ref="closeButton"
                         type="button"
@@ -79,8 +84,9 @@ function handleTab(event) {
                         class="btn btn-secondary app-tap-target"
                         @click="closeModal"
                     >
-                        Close</button
-                    ><button
+                        Close
+                    </button>
+                    <button
                         ref="confirmButton"
                         type="button"
                         class="btn btn-primary app-tap-target"
@@ -92,5 +98,8 @@ function handleTab(event) {
             </div>
         </div>
     </div>
-    <div v-if="open" class="modal-backdrop fade show"></div>
+    <div
+        v-if="open"
+        class="modal-backdrop fade show"
+    ></div>
 </template>

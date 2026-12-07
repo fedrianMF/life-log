@@ -17,11 +17,17 @@ defineOptions({ layout: AppLayout });
                 <div class="card-header"><strong>Checkboxes</strong></div>
                 <div class="card-body d-grid gap-3">
                     <div class="form-check">
-                        <input id="demo-check-one" class="form-check-input" type="checkbox" /><label
+                        <input
+                            id="demo-check-one"
+                            class="form-check-input"
+                            type="checkbox"
+                        />
+                        <label
                             class="form-check-label"
                             for="demo-check-one"
-                            >Default checkbox</label
                         >
+                            Default checkbox
+                        </label>
                     </div>
                     <div class="form-check">
                         <input
@@ -29,9 +35,13 @@ defineOptions({ layout: AppLayout });
                             class="form-check-input"
                             type="checkbox"
                             checked
-                        /><label class="form-check-label" for="demo-check-two"
-                            >Checked checkbox</label
+                        />
+                        <label
+                            class="form-check-label"
+                            for="demo-check-two"
                         >
+                            Checked checkbox
+                        </label>
                     </div>
                     <div class="form-check form-switch">
                         <input
@@ -39,7 +49,13 @@ defineOptions({ layout: AppLayout });
                             class="form-check-input"
                             type="checkbox"
                             role="switch"
-                        /><label class="form-check-label" for="demo-switch">Switch</label>
+                        />
+                        <label
+                            class="form-check-label"
+                            for="demo-switch"
+                        >
+                            Switch
+                        </label>
                     </div>
                 </div>
             </div>
@@ -55,7 +71,13 @@ defineOptions({ layout: AppLayout });
                             type="radio"
                             name="demo-radio"
                             checked
-                        /><label class="form-check-label" for="demo-radio-one">First option</label>
+                        />
+                        <label
+                            class="form-check-label"
+                            for="demo-radio-one"
+                        >
+                            First option
+                        </label>
                     </div>
                     <div class="form-check">
                         <input
@@ -63,7 +85,13 @@ defineOptions({ layout: AppLayout });
                             class="form-check-input"
                             type="radio"
                             name="demo-radio"
-                        /><label class="form-check-label" for="demo-radio-two">Second option</label>
+                        />
+                        <label
+                            class="form-check-label"
+                            for="demo-radio-two"
+                        >
+                            Second option
+                        </label>
                     </div>
                     <div class="form-check">
                         <input
@@ -71,9 +99,13 @@ defineOptions({ layout: AppLayout });
                             class="form-check-input"
                             type="radio"
                             disabled
-                        /><label class="form-check-label" for="demo-radio-disabled"
-                            >Disabled option</label
+                        />
+                        <label
+                            class="form-check-label"
+                            for="demo-radio-disabled"
                         >
+                            Disabled option
+                        </label>
                     </div>
                 </div>
             </div>

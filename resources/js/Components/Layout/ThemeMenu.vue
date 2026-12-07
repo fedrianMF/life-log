@@ -50,13 +50,19 @@ onBeforeUnmount(() => colorSchemeQuery?.removeEventListener('change', applyTheme
 </script>
 
 <template>
-    <HeaderDropdown panel-id="app-theme-menu" label="Choose color mode">
+    <HeaderDropdown
+        panel-id="app-theme-menu"
+        label="Choose color mode"
+    >
         <template #toggle>
             <Icon :name="activeThemeIcon" />
         </template>
         <template #default="{ close }">
             <ul class="list-unstyled mb-0">
-                <li v-for="option in themeOptions" :key="option.value">
+                <li
+                    v-for="option in themeOptions"
+                    :key="option.value"
+                >
                     <button
                         type="button"
                         class="dropdown-item d-flex align-items-center gap-2"
@@ -67,7 +73,10 @@ onBeforeUnmount(() => colorSchemeQuery?.removeEventListener('change', applyTheme
                             close(true);
                         "
                     >
-                        <Icon :name="option.icon" :size="20" />
+                        <Icon
+                            :name="option.icon"
+                            :size="20"
+                        />
                         {{ option.label }}
                     </button>
                 </li>

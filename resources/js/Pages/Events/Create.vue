@@ -13,5 +13,8 @@ defineProps({
 <template>
     <Head title="Capture" />
 
-    <EventForm :key="selectedTypeSlug" :selected-type-slug="selectedTypeSlug" />
+    <EventForm
+        :key="selectedTypeSlug"
+        :selected-type-slug="selectedTypeSlug"
+    />
 </template>

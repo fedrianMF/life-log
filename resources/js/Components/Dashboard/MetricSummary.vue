@@ -7,7 +7,11 @@ defineProps({
 <template>
     <div class="card-footer">
         <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-4 text-center">
-            <div v-for="metric in metrics" :key="metric.label" class="col">
+            <div
+                v-for="metric in metrics"
+                :key="metric.label"
+                class="col"
+            >
                 <div class="text-body-secondary small">{{ metric.label }}</div>
                 <div class="fw-semibold">{{ metric.value }}</div>
                 <div

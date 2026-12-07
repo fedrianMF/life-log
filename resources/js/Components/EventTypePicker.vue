@@ -13,9 +13,17 @@ const typeDescriptions = {
 </script>
 
 <template>
-    <div class="capture-type-picker" aria-labelledby="type-heading">
+    <div
+        class="capture-type-picker"
+        aria-labelledby="type-heading"
+    >
         <div class="mb-4">
-            <h2 id="type-heading" class="h4 mb-1">What are you logging?</h2>
+            <h2
+                id="type-heading"
+                class="h4 mb-1"
+            >
+                What are you logging?
+            </h2>
             <p class="text-body-secondary mb-0">One tap, then only the essentials.</p>
         </div>
 
@@ -27,14 +35,20 @@ const typeDescriptions = {
                 class="capture-type-button card"
                 @click="emit('select', eventType)"
             >
-                <span class="event-type-icon" :class="`event-type-${eventType.slug}`">
-                    <Icon :name="eventType.slug" :size="30" />
+                <span
+                    class="event-type-icon"
+                    :class="`event-type-${eventType.slug}`"
+                >
+                    <Icon
+                        :name="eventType.slug"
+                        :size="30"
+                    />
                 </span>
                 <span>
                     <strong class="d-block">{{ eventType.name }}</strong>
-                    <small class="capture-type-description">{{
-                        typeDescriptions[eventType.slug]
-                    }}</small>
+                    <small class="capture-type-description">
+                        {{ typeDescriptions[eventType.slug] }}
+                    </small>
                 </span>
             </button>
         </div>

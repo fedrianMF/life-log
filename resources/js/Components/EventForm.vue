@@ -149,10 +149,17 @@ function submitEvent() {
                                 class="event-type-icon"
                                 :class="`event-type-${activeEventType.slug}`"
                             >
-                                <Icon :name="activeEventType.slug" :size="28" />
+                                <Icon
+                                    :name="activeEventType.slug"
+                                    :size="28"
+                                />
                             </span>
                             <div>
-                                <h2 ref="formHeading" tabindex="-1" class="h4 mb-0">
+                                <h2
+                                    ref="formHeading"
+                                    tabindex="-1"
+                                    class="h4 mb-0"
+                                >
                                     {{ activeEventType.name }}
                                 </h2>
                                 <button
@@ -200,7 +207,12 @@ function submitEvent() {
                         />
                         <div class="row g-3 mb-3">
                             <div :class="activeEventType.has_duration ? 'col-6' : 'col-12'">
-                                <label for="started-at" class="form-label">Started</label>
+                                <label
+                                    for="started-at"
+                                    class="form-label"
+                                >
+                                    Started
+                                </label>
                                 <input
                                     id="started-at"
                                     v-model="form.started_at"
@@ -222,8 +234,16 @@ function submitEvent() {
                                     {{ form.errors['started_at'] }}
                                 </div>
                             </div>
-                            <div v-if="activeEventType.has_duration" class="col-6">
-                                <label for="ended-at" class="form-label">Ended</label>
+                            <div
+                                v-if="activeEventType.has_duration"
+                                class="col-6"
+                            >
+                                <label
+                                    for="ended-at"
+                                    class="form-label"
+                                >
+                                    Ended
+                                </label>
                                 <input
                                     id="ended-at"
                                     v-model="form.ended_at"
@@ -247,7 +267,12 @@ function submitEvent() {
                         </div>
 
                         <div class="mb-3">
-                            <label for="notes" class="form-label">Notes</label>
+                            <label
+                                for="notes"
+                                class="form-label"
+                            >
+                                Notes
+                            </label>
                             <textarea
                                 id="notes"
                                 v-model="form.notes"
@@ -320,23 +345,23 @@ function submitEvent() {
 
 .event-form-heading {
     display: flex;
-    align-items: center;
     gap: 0.875rem;
+    align-items: center;
     margin-bottom: 1.5rem;
 }
 
 .event-form-actions {
     position: fixed;
-    z-index: 1020;
-    inset-inline: 0;
     inset-block-end: calc(var(--ll-mobile-nav-height) + env(safe-area-inset-bottom));
+    inset-inline: 0;
+    z-index: 1020;
     padding: 0.75rem 1rem;
-    border-top: var(--cui-border-width) solid var(--cui-border-color);
     background: color-mix(in srgb, var(--cui-body-bg) 94%, transparent);
+    border-top: var(--cui-border-width) solid var(--cui-border-color);
     backdrop-filter: blur(0.75rem);
 }
 
-@media (min-width: 992px) {
+@media (width >= 992px) {
     .event-form {
         padding-bottom: 0;
     }
@@ -344,8 +369,8 @@ function submitEvent() {
     .event-form-actions {
         position: static;
         padding: 0;
-        border: 0;
         background: transparent;
+        border: 0;
         backdrop-filter: none;
     }
 }

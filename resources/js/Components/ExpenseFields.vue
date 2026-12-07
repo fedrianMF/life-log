@@ -19,7 +19,12 @@ const category = defineModel('category');
 
 <template>
     <div class="mb-3">
-        <label for="amount" class="form-label">Amount</label>
+        <label
+            for="amount"
+            class="form-label"
+        >
+            Amount
+        </label>
         <div class="input-group input-group-lg">
             <span class="input-group-text">Bs</span>
             <input
@@ -48,7 +53,12 @@ const category = defineModel('category');
                 {{ errors['data.amount_cents'] }}
             </div>
         </div>
-        <label for="expense-category" class="form-label mt-3">Category</label>
+        <label
+            for="expense-category"
+            class="form-label mt-3"
+        >
+            Category
+        </label>
         <input
             id="expense-category"
             v-model="category"
@@ -61,7 +71,11 @@ const category = defineModel('category');
             @input="emit('clear-error', 'data.category')"
             placeholder="Optional"
         />
-        <div v-if="errors['data.category']" id="data-category-error" class="invalid-feedback">
+        <div
+            v-if="errors['data.category']"
+            id="data-category-error"
+            class="invalid-feedback"
+        >
             {{ errors['data.category'] }}
         </div>
     </div>
