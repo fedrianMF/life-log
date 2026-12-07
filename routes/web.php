@@ -29,7 +29,6 @@ Route::middleware('auth')->group(function () {
             Route::inertia('/forms/validation', 'Template/Forms/Validation')->name('forms.validation');
             Route::inertia('/forms/range', 'Template/Forms/Range')->name('forms.range');
             Route::inertia('/forms/chip-input', 'Template/Forms/ChipInput')->name('forms.chip-input');
-            Route::inertia('/auth/login', 'Template/Auth/Login')->name('auth.login');
             Route::inertia('/auth/register', 'Template/Auth/Register')->name('auth.register');
             Route::inertia('/auth/check-email', 'Template/Auth/CheckEmail')->name('auth.check-email');
             Route::inertia('/auth/reset-password', 'Template/Auth/ResetPassword')->name('auth.reset-password');

@@ -81,7 +81,7 @@ export const navigation = [
         label: 'Pages',
         icon: 'pages',
         items: [
-            template('Login', 'auth/login'),
+            { label: 'Login', href: '/auth/login' },
             template('Register', 'auth/register'),
             template('Check Email', 'auth/check-email'),
             template('Reset Password', 'auth/reset-password'),

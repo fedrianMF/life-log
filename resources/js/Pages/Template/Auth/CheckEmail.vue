@@ -16,6 +16,6 @@ defineOptions({ layout: GuestLayout });
         <button type="submit" class="btn btn-primary w-100">Resend demo email</button>
     </form>
     <div class="d-flex flex-wrap gap-3 mt-4">
-        <Link href="/template/auth/login">Back to demo login</Link><Link href="/">Dashboard</Link>
+        <Link href="/auth/login">Back to login</Link><Link href="/">Dashboard</Link>
     </div>
 </template>

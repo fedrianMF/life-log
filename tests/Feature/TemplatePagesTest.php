@@ -27,7 +27,6 @@ class TemplatePagesTest extends TestCase
             'validation' => ['forms.validation', 'Template/Forms/Validation'],
             'range' => ['forms.range', 'Template/Forms/Range'],
             'chip input' => ['forms.chip-input', 'Template/Forms/ChipInput'],
-            'login' => ['auth.login', 'Template/Auth/Login'],
             'register' => ['auth.register', 'Template/Auth/Register'],
             'check email' => ['auth.check-email', 'Template/Auth/CheckEmail'],
             'reset password' => ['auth.reset-password', 'Template/Auth/ResetPassword'],
