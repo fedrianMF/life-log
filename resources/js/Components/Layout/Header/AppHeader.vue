@@ -1,5 +1,6 @@
 <script setup>
 import AppHeaderActions from './AppHeaderActions.vue';
+import AppHeaderBreadcrumb from './AppHeaderBreadcrumb.vue';
 import AppHeaderSearch from './AppHeaderSearch.vue';
 import AppHeaderToggler from './AppHeaderToggler.vue';
 import AppHeaderThemeMenu from './AppHeaderThemeMenu.vue';
@@ -10,6 +11,7 @@ defineProps({
     currentPath: { type: String, required: true },
     navigationExpanded: { type: Boolean, required: true },
     user: { type: Object, default: null },
+    breadcrumbs: { type: Array, default: () => [] },
 });
 const emit = defineEmits(['toggle-navigation']);
 const navigationToggle = ref(null);
@@ -47,7 +49,10 @@ defineExpose({ focusNavigationToggle: () => navigationToggle.value?.focus() });
                 />
             </ul>
         </div>
-        <div id="app-header-breadcrumb"></div>
+        <AppHeaderBreadcrumb
+            v-if="breadcrumbs.length"
+            :items="breadcrumbs"
+        />
     </header>
 </template>
 

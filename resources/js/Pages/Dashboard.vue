@@ -4,17 +4,15 @@ import RecentEntriesTable from '../Components/Dashboard/RecentEntriesTable.vue';
 import StatWidget from '../Components/Dashboard/StatWidget.vue';
 import SummaryCard from '../Components/Dashboard/SummaryCard.vue';
 import WeeklyProgress from '../Components/Dashboard/WeeklyProgress.vue';
-import AppHeaderBreadcrumb from '../Components/Layout/Header/AppHeaderBreadcrumb.vue';
 import AppLayout from '../Layouts/AppLayout.vue';
 import { dashboardDemo } from '../demo/dashboard.js';
 
-defineOptions({ layout: AppLayout });
+defineOptions({
+    layout: [AppLayout, { breadcrumbs: [{ label: 'Home' }, { label: 'Dashboard' }] }],
+});
 </script>
 
 <template>
-    <Teleport to="#app-header-breadcrumb">
-        <AppHeaderBreadcrumb :items="[{ label: 'Home' }, { label: 'Dashboard' }]" />
-    </Teleport>
     <div class="mb-4">
         <h1 class="h3 mb-1">Dashboard</h1>
         <p class="text-body-secondary mb-0">Demo data for the Life Log overview.</p>

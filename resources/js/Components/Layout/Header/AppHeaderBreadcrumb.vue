@@ -13,5 +13,6 @@ defineProps({ items: { type: Array, required: true } });
 <style scoped>
 .header-breadcrumb {
     min-height: 3rem;
+    padding-block: var(--ll-space-2);
 }
 </style>

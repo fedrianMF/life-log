@@ -5,6 +5,10 @@ import AppSidebar from '../Components/Layout/Sidebar/AppSidebar.vue';
 import { usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 
+defineProps({
+    breadcrumbs: { type: Array, default: () => [] },
+});
+
 const page = usePage();
 const sidebarOpen = ref(false);
 const sidebarNarrow = ref(false);
@@ -62,6 +66,7 @@ onBeforeUnmount(() => desktopQuery?.removeEventListener('change', handleBreakpoi
             :current-path="currentPath"
             :navigation-expanded="sidebarOpen"
             :user="page.props.auth?.user"
+            :breadcrumbs="breadcrumbs"
             @toggle-navigation="toggleSidebar"
         />
 
