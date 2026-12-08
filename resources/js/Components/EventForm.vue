@@ -36,6 +36,7 @@ const activeEventType = ref(
 const formElement = ref(null);
 const formHeading = ref(null);
 const typePicker = ref(null);
+const expenseFields = ref(null);
 const isPreparingPhotos = ref(false);
 
 const form = useForm({
@@ -70,7 +71,7 @@ async function selectEventType(eventType) {
     form.clearErrors();
     await nextTick();
     if (eventType.slug === 'expense') {
-        formElement.value.querySelector('#amount')?.focus();
+        expenseFields.value?.focusAmount();
     } else {
         formHeading.value?.focus();
     }
@@ -79,7 +80,7 @@ async function selectEventType(eventType) {
 async function changeEventType() {
     activeEventType.value = null;
     await nextTick();
-    typePicker.value.$el.querySelector('button').focus();
+    typePicker.value?.focusFirstType();
 }
 
 function clearPhotoErrors() {
@@ -176,6 +177,7 @@ function submitEvent() {
 
                         <ExpenseFields
                             v-if="activeEventType.slug === 'expense'"
+                            ref="expenseFields"
                             v-model:expense-amount="form.event_data.amount"
                             v-model:category="form.event_data.category"
                             :errors="form.errors"

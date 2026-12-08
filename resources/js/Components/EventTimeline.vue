@@ -31,12 +31,14 @@ function capitalize(value) {
 }
 
 function formatTimelineEvent(event) {
-    return {
+    const formattedEvent = {
         ...event,
         type: event.event_type,
         localTime: formatTimeInTimeZone(event.started_at, userTimezone.value),
         durationMinutes: getElapsedMinutes(event.started_at, event.ended_at),
     };
+
+    return { ...formattedEvent, summary: summarizeEvent(formattedEvent) };
 }
 
 function groupEventsByLocalDay(events) {
@@ -126,10 +128,10 @@ function summarizeEvent(event) {
                             </time>
                         </span>
                         <span
-                            v-if="summarizeEvent(event)"
+                            v-if="event.summary"
                             class="timeline-summary"
                         >
-                            {{ summarizeEvent(event) }}
+                            {{ event.summary }}
                         </span>
                         <span
                             v-if="event.notes"

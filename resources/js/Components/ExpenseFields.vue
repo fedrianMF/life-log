@@ -10,11 +10,16 @@ export function serializeExpense({ amount, category, description }) {
 </script>
 
 <script setup>
+import { ref } from 'vue';
+
 defineProps({ errors: { type: Object, required: true } });
 const emit = defineEmits(['clear-error']);
 
-const expenseAmount = defineModel('expenseAmount');
-const category = defineModel('category');
+const expenseAmount = defineModel('expenseAmount', { type: [String, Number], required: true });
+const category = defineModel('category', { type: String, required: true });
+const amountInput = ref(null);
+
+defineExpose({ focusAmount: () => amountInput.value?.focus() });
 </script>
 
 <template>
@@ -29,6 +34,7 @@ const category = defineModel('category');
             <span class="input-group-text">Bs</span>
             <input
                 id="amount"
+                ref="amountInput"
                 v-model="expenseAmount"
                 type="number"
                 inputmode="decimal"

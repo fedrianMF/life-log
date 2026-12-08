@@ -8,8 +8,8 @@ export function serializeWalk({ distance_km, steps }) {
 defineProps({ errors: { type: Object, required: true } });
 const emit = defineEmits(['clear-error']);
 
-const distanceKm = defineModel('distanceKm');
-const steps = defineModel('steps');
+const distanceKm = defineModel('distanceKm', { type: [String, Number], required: true });
+const steps = defineModel('steps', { type: [String, Number], required: true });
 </script>
 
 <template>

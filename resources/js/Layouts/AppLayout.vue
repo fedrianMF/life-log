@@ -12,18 +12,6 @@ const isDesktop = ref(false);
 const header = ref(null);
 
 const currentPath = computed(() => page.url.split('?')[0]);
-const pageTitle = computed(() => {
-    if (currentPath.value === '/events/create') return 'Capture';
-    if (/^\/events\/[^/]+\/edit$/.test(currentPath.value)) return 'Edit entry';
-    if (currentPath.value === '/') return 'Dashboard';
-    return 'Timeline';
-});
-const breadcrumbs = computed(() => {
-    if (pageTitle.value === 'Dashboard') return [{ label: 'Home' }, { label: 'Dashboard' }];
-    const home = { label: 'Home', href: '/' };
-    if (pageTitle.value === 'Timeline') return [home, { label: 'Timeline' }];
-    return [home, { label: 'Timeline', href: '/events' }, { label: pageTitle.value }];
-});
 
 let desktopQuery;
 
@@ -70,7 +58,6 @@ onBeforeUnmount(() => desktopQuery?.removeEventListener('change', handleBreakpoi
     >
         <AppHeader
             ref="header"
-            :breadcrumbs="breadcrumbs"
             :current-path="currentPath"
             :navigation-expanded="sidebarOpen"
             :user="page.props.auth?.user"

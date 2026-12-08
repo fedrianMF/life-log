@@ -8,8 +8,8 @@ export function serializeExercise({ kind, intensity }) {
 defineProps({ errors: { type: Object, required: true } });
 const emit = defineEmits(['clear-error']);
 
-const kind = defineModel('kind');
-const intensity = defineModel('intensity');
+const kind = defineModel('kind', { type: String, required: true });
+const intensity = defineModel('intensity', { type: String, required: true });
 </script>
 
 <template>

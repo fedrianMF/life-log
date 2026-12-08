@@ -1,8 +1,12 @@
 <script setup>
 import Icon from './Icon.vue';
+import { ref } from 'vue';
 
 defineProps({ eventTypes: { type: Array, required: true } });
 const emit = defineEmits(['select']);
+const firstTypeButton = ref(null);
+
+defineExpose({ focusFirstType: () => firstTypeButton.value?.focus() });
 
 const typeDescriptions = {
     expense: 'Amount and category',
@@ -31,6 +35,11 @@ const typeDescriptions = {
             <button
                 v-for="eventType in eventTypes"
                 :key="eventType.id"
+                :ref="
+                    (element) => {
+                        if (element && eventType === eventTypes[0]) firstTypeButton = element;
+                    }
+                "
                 type="button"
                 class="capture-type-button card"
                 @click="emit('select', eventType)"

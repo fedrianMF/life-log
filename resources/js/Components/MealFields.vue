@@ -8,8 +8,8 @@ export function serializeMeal({ meal, description }) {
 defineProps({ errors: { type: Object, required: true } });
 const emit = defineEmits(['clear-error']);
 
-const meal = defineModel('meal');
-const description = defineModel('description');
+const meal = defineModel('meal', { type: String, required: true });
+const description = defineModel('description', { type: String, required: true });
 </script>
 
 <template>

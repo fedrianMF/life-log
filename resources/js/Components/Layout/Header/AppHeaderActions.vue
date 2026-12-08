@@ -2,27 +2,24 @@
 import AppHeaderAction from './AppHeaderAction.vue';
 
 defineProps({ currentPath: { type: String, required: true } });
+
+const actions = [
+    { icon: 'plus', label: 'Capture', href: '/events/create' },
+    { icon: 'bell', label: 'Notifications' },
+    { icon: 'list', label: 'Tasks' },
+    { icon: 'mail', label: 'Messages' },
+];
 </script>
 
 <template>
     <ul class="header-nav ms-auto">
         <AppHeaderAction
-            icon="plus"
-            label="Capture"
-            href="/events/create"
-            :active="currentPath === '/events/create'"
-        />
-        <AppHeaderAction
-            icon="bell"
-            label="Notifications"
-        />
-        <AppHeaderAction
-            icon="list"
-            label="Tasks"
-        />
-        <AppHeaderAction
-            icon="mail"
-            label="Messages"
+            v-for="action in actions"
+            :key="action.label"
+            :icon="action.icon"
+            :label="action.label"
+            :href="action.href"
+            :active="action.href === currentPath"
         />
     </ul>
 </template>
