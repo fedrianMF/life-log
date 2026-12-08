@@ -112,7 +112,7 @@ function submitEvent() {
         };
     }).post(props.event ? `/events/${props.event.id}` : '/events', {
         forceFormData: form.photos.length > 0,
-        preserveScroll: true,
+        preserveScroll: 'errors',
         onError: focusValidationError,
     });
 }

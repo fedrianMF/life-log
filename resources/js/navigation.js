@@ -13,7 +13,6 @@ export const navigation = [
             template('Accordion', 'components/accordion'),
             template('Alerts', 'components/alerts'),
             template('Badge', 'components/badge'),
-            template('Breadcrumb', 'components/breadcrumb'),
             template('Buttons', 'components/buttons'),
             template('Buttons Group', 'components/button-group'),
             demo('Calendar', 'PRO'),
@@ -21,7 +20,6 @@ export const navigation = [
             demo('Carousel'),
             template('Chip', 'components/chip'),
             template('Collapse', 'components/collapse'),
-            template('Dropdowns', 'components/dropdowns'),
             template('List group', 'components/list-group'),
             demo('Loading Buttons', 'PRO'),
             template('Modals', 'components/modals'),
@@ -80,7 +78,6 @@ export const navigation = [
         label: 'Authentication',
         icon: 'pages',
         items: [
-            { label: 'Login', href: '/auth/login' },
             template('Register', 'auth/register'),
             template('Check Email', 'auth/check-email'),
             {

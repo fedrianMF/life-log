@@ -43,13 +43,11 @@ class TemplatePagesTest extends TestCase
             'tables' => ['components.tables', 'Template/Components/Tables'],
             'progress' => ['components.progress', 'Template/Components/Progress'],
             'spinners' => ['components.spinners', 'Template/Components/Spinners'],
-            'breadcrumbs' => ['components.breadcrumb', 'Template/Components/Breadcrumbs'],
             'pagination' => ['components.pagination', 'Template/Components/Pagination'],
             'placeholders' => ['components.placeholders', 'Template/Components/Placeholders'],
             'accordion' => ['components.accordion', 'Template/Components/Accordion'],
             'chip' => ['components.chip', 'Template/Components/Chips'],
             'collapse' => ['components.collapse', 'Template/Components/Collapse'],
-            'dropdowns' => ['components.dropdowns', 'Template/Components/Dropdowns'],
             'modals' => ['components.modals', 'Template/Components/Modals'],
             'navs-tabs' => ['components.navs-tabs', 'Template/Components/Tabs'],
             'toasts' => ['components.toasts', 'Template/Components/Toasts'],
@@ -70,6 +68,21 @@ class TemplatePagesTest extends TestCase
     public function test_guest_is_redirected_to_login_from_template_page(): void
     {
         $this->get(route('template.forms.form-control'))->assertRedirect(route('login'));
+    }
+
+    /** @return array<string, array{string}> */
+    public static function retiredTemplatePaths(): array
+    {
+        return [
+            'breadcrumb' => ['/template/components/breadcrumb'],
+            'dropdowns' => ['/template/components/dropdowns'],
+        ];
+    }
+
+    #[DataProvider('retiredTemplatePaths')]
+    public function test_retired_template_pages_are_not_available(string $path): void
+    {
+        $this->actingAs(User::factory()->create())->get($path)->assertNotFound();
     }
 
     public function test_template_routes_are_absent_in_production(): void

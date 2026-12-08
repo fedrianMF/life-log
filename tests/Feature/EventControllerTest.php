@@ -145,6 +145,35 @@ class EventControllerTest extends TestCase
         );
     }
 
+    public function test_timeline_days_and_labels_use_the_server_timezone(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-11-25 03:00:00 UTC'));
+        $user = User::factory()->create();
+        Event::factory()->expense()->for($user)->create([
+            'started_at' => '2026-11-25 01:30:00+00',
+        ]);
+        Event::factory()->expense()->for($user)->create([
+            'started_at' => '2026-11-24 01:30:00+00',
+        ]);
+        Event::factory()->expense()->for($user)->create([
+            'started_at' => '2026-11-22 01:30:00+00',
+        ]);
+
+        $response = $this->actingAs($user)->get(route('events.index'));
+
+        $response->assertOk();
+        $response->assertInertia(fn (Assert $page): Assert => $page
+            ->component('Events/Index', false)
+            ->has('events.data', 3)
+            ->where('events.data.0.local_day', '2026-11-24')
+            ->where('events.data.0.day_label', 'Today')
+            ->where('events.data.1.local_day', '2026-11-23')
+            ->where('events.data.1.day_label', 'Yesterday')
+            ->where('events.data.2.local_day', '2026-11-21')
+            ->where('events.data.2.day_label', 'Sat, Nov 21')
+        );
+    }
+
     public function test_owner_can_update_an_event(): void
     {
         $user = User::factory()->create();

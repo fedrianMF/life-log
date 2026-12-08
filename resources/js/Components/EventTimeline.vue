@@ -1,11 +1,6 @@
 <script setup>
 import Icon from './Icon.vue';
-import {
-    getElapsedMinutes,
-    formatDateInTimeZone,
-    formatTimelineDayLabel,
-    formatTimeInTimeZone,
-} from '../dateTime';
+import { getElapsedMinutes, formatTimeInTimeZone } from '../dateTime';
 import { Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
@@ -45,7 +40,7 @@ function groupEventsByLocalDay(events) {
     const eventsByLocalDay = new Map();
 
     for (const event of events) {
-        const localDate = formatDateInTimeZone(event.started_at, userTimezone.value);
+        const localDate = event.local_day;
         const eventsForDay = eventsByLocalDay.get(localDate) ?? [];
         eventsForDay.push(formatTimelineEvent(event));
         eventsByLocalDay.set(localDate, eventsForDay);
@@ -53,7 +48,7 @@ function groupEventsByLocalDay(events) {
 
     return Array.from(eventsByLocalDay, ([date, eventsForDay]) => ({
         date,
-        label: formatTimelineDayLabel(date, userTimezone.value),
+        label: eventsForDay[0].day_label,
         events: eventsForDay,
     }));
 }

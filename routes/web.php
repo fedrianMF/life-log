@@ -45,13 +45,11 @@ Route::middleware('auth')->group(function () {
             Route::inertia('/components/tables', 'Template/Components/Tables')->name('components.tables');
             Route::inertia('/components/progress', 'Template/Components/Progress')->name('components.progress');
             Route::inertia('/components/spinners', 'Template/Components/Spinners')->name('components.spinners');
-            Route::inertia('/components/breadcrumb', 'Template/Components/Breadcrumbs')->name('components.breadcrumb');
             Route::inertia('/components/pagination', 'Template/Components/Pagination')->name('components.pagination');
             Route::inertia('/components/placeholders', 'Template/Components/Placeholders')->name('components.placeholders');
             Route::inertia('/components/accordion', 'Template/Components/Accordion')->name('components.accordion');
             Route::inertia('/components/chip', 'Template/Components/Chips')->name('components.chip');
             Route::inertia('/components/collapse', 'Template/Components/Collapse')->name('components.collapse');
-            Route::inertia('/components/dropdowns', 'Template/Components/Dropdowns')->name('components.dropdowns');
             Route::inertia('/components/modals', 'Template/Components/Modals')->name('components.modals');
             Route::inertia('/components/navs-tabs', 'Template/Components/Tabs')->name('components.navs-tabs');
             Route::inertia('/components/toasts', 'Template/Components/Toasts')->name('components.toasts');

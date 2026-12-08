@@ -16,12 +16,6 @@ function getDateTimePartsInTimeZone(dateTime, timeZone) {
     );
 }
 
-export function formatDateInTimeZone(dateTime, timeZone) {
-    const { year, month, day } = getDateTimePartsInTimeZone(dateTime, timeZone);
-
-    return `${year}-${month}-${day}`;
-}
-
 export function formatDateTimeLocalInput(dateTime, timeZone) {
     const { year, month, day, hour, minute } = getDateTimePartsInTimeZone(dateTime, timeZone);
 
@@ -42,25 +36,4 @@ export function getElapsedMinutes(startedAt, endedAt) {
     }
 
     return Math.floor((new Date(endedAt).getTime() - new Date(startedAt).getTime()) / 60000);
-}
-
-export function formatTimelineDayLabel(localDate, timeZone) {
-    const today = formatDateInTimeZone(new Date(), timeZone);
-    const [year, month, day] = today.split('-').map(Number);
-    const yesterday = new Date(Date.UTC(year, month - 1, day - 1)).toISOString().slice(0, 10);
-
-    if (localDate === today) {
-        return 'Today';
-    }
-
-    if (localDate === yesterday) {
-        return 'Yesterday';
-    }
-
-    return new Intl.DateTimeFormat('en-US', {
-        timeZone: 'UTC',
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-    }).format(new Date(`${localDate}T12:00:00Z`));
 }
