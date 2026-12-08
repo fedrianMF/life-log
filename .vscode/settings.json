@@ -13,5 +13,5 @@
     "[javascript]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
-    "stylelint.validate": ["css", "vue"]
+    "stylelint.validate": ["css", "vue", "postcss"]
 }

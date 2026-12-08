@@ -19,7 +19,7 @@ defineProps({
                 <Link
                     v-if="item.href && index !== items.length - 1"
                     :href="item.href"
-                    class="app-tap-target"
+                    class="breadcrumb-link"
                 >
                     {{ item.label }}
                 </Link>
@@ -28,3 +28,19 @@ defineProps({
         </ol>
     </nav>
 </template>
+
+<style scoped>
+.breadcrumb-link {
+    position: relative;
+}
+
+.breadcrumb-link::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 0;
+    min-inline-size: var(--ll-tap-size);
+    min-block-size: var(--ll-tap-size);
+    content: '';
+    transform: translateY(-50%);
+}
+</style>

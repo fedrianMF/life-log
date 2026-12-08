@@ -1,0 +1,60 @@
+<script setup>
+import AppHeaderActions from './AppHeaderActions.vue';
+import AppHeaderBreadcrumb from './AppHeaderBreadcrumb.vue';
+import AppHeaderSearch from './AppHeaderSearch.vue';
+import AppHeaderToggler from './AppHeaderToggler.vue';
+import AppHeaderThemeMenu from './AppHeaderThemeMenu.vue';
+import AppHeaderUserMenu from './AppHeaderUserMenu.vue';
+import { ref } from 'vue';
+
+defineProps({
+    breadcrumbs: { type: Array, required: true },
+    currentPath: { type: String, required: true },
+    navigationExpanded: { type: Boolean, required: true },
+    user: { type: Object, default: null },
+});
+const emit = defineEmits(['toggle-navigation']);
+const navigationToggle = ref(null);
+
+defineExpose({ focusNavigationToggle: () => navigationToggle.value?.focus() });
+</script>
+
+<template>
+    <header class="header header-sticky p-0 mb-4">
+        <div class="container-fluid border-bottom px-4 app-header__top">
+            <AppHeaderToggler
+                ref="navigationToggle"
+                :navigation-expanded="navigationExpanded"
+                @toggle-navigation="emit('toggle-navigation')"
+            />
+            <AppHeaderSearch />
+            <AppHeaderActions :current-path="currentPath" />
+            <ul class="header-nav ms-auto ms-lg-0">
+                <li class="nav-item py-1">
+                    <div
+                        class="vr h-100 mx-2 text-body text-opacity-75"
+                        aria-hidden="true"
+                    ></div>
+                </li>
+                <AppHeaderThemeMenu />
+                <li class="nav-item py-1">
+                    <div
+                        class="vr h-100 mx-2 text-body text-opacity-75"
+                        aria-hidden="true"
+                    ></div>
+                </li>
+                <AppHeaderUserMenu
+                    v-if="user"
+                    :user="user"
+                />
+            </ul>
+        </div>
+        <AppHeaderBreadcrumb :items="breadcrumbs" />
+    </header>
+</template>
+
+<style scoped>
+.app-header__top {
+    min-height: calc(4rem + 1px);
+}
+</style>

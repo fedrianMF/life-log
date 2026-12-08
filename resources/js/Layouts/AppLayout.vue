@@ -1,6 +1,6 @@
 <script setup>
 import AppFooter from '../Components/Layout/AppFooter.vue';
-import AppHeader from '../Components/Layout/AppHeader.vue';
+import AppHeader from '../Components/Layout/Header/AppHeader.vue';
 import AppSidebar from '../Components/Layout/Sidebar/AppSidebar.vue';
 import { usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
@@ -19,9 +19,10 @@ const pageTitle = computed(() => {
     return 'Timeline';
 });
 const breadcrumbs = computed(() => {
-    if (pageTitle.value === 'Timeline') return [{ label: 'Timeline' }];
-    if (pageTitle.value === 'Dashboard') return [{ label: 'Dashboard' }];
-    return [{ label: 'Timeline', href: '/events' }, { label: pageTitle.value }];
+    if (pageTitle.value === 'Dashboard') return [{ label: 'Home' }, { label: 'Dashboard' }];
+    const home = { label: 'Home', href: '/' };
+    if (pageTitle.value === 'Timeline') return [home, { label: 'Timeline' }];
+    return [home, { label: 'Timeline', href: '/events' }, { label: pageTitle.value }];
 });
 
 let desktopQuery;
@@ -70,6 +71,7 @@ onBeforeUnmount(() => desktopQuery?.removeEventListener('change', handleBreakpoi
         <AppHeader
             ref="header"
             :breadcrumbs="breadcrumbs"
+            :current-path="currentPath"
             :navigation-expanded="sidebarOpen"
             :user="page.props.auth?.user"
             @toggle-navigation="toggleSidebar"

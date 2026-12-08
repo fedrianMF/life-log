@@ -6,6 +6,7 @@ defineProps({
     label: { type: String, required: true },
     toggleClass: { type: String, default: '' },
     panelClass: { type: String, default: '' },
+    panelTag: { type: String, default: 'div', validator: (tag) => ['div', 'ul'].includes(tag) },
 });
 
 const root = ref(null);
@@ -17,7 +18,7 @@ function close(restoreFocus = false) {
     if (!isOpen.value) return;
 
     isOpen.value = false;
-    if (restoreFocus) toggle.value.focus();
+    if (restoreFocus) toggle.value?.focus();
 }
 
 async function toggleDropdown() {
@@ -54,9 +55,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div
+    <li
         ref="root"
-        class="nav-item dropdown"
+        class="nav-item dropdown d-flex align-items-center"
         @keydown.esc="handleEscape"
     >
         <button
@@ -71,19 +72,25 @@ onBeforeUnmount(() => {
         >
             <slot name="toggle" />
         </button>
-        <div
+        <component
+            :is="panelTag"
             :id="panelId"
             ref="panel"
             class="dropdown-menu dropdown-menu-end"
             :class="[panelClass, { show: isOpen }]"
         >
             <slot :close="close" />
-        </div>
-    </div>
+        </component>
+    </li>
 </template>
 
 <style scoped>
-.app-user-menu {
-    width: min(19rem, calc(100vw - 2rem));
+.dropdown-menu-end {
+    inset-inline: auto 0;
+    top: 100%;
+}
+
+.app-theme-menu {
+    --cui-dropdown-min-width: 8rem;
 }
 </style>

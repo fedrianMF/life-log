@@ -1,6 +1,6 @@
 <script setup>
-import HeaderDropdown from './HeaderDropdown.vue';
-import Icon from '../Icon.vue';
+import AppHeaderDropdown from './AppHeaderDropdown.vue';
+import Icon from '../../Icon.vue';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 const theme = ref('auto');
@@ -50,37 +50,41 @@ onBeforeUnmount(() => colorSchemeQuery?.removeEventListener('change', applyTheme
 </script>
 
 <template>
-    <HeaderDropdown
+    <AppHeaderDropdown
         panel-id="app-theme-menu"
         label="Choose color mode"
+        toggle-class="py-2 px-2 d-flex align-items-center"
+        panel-class="app-theme-menu"
+        panel-tag="ul"
     >
         <template #toggle>
-            <Icon :name="activeThemeIcon" />
+            <Icon
+                :name="activeThemeIcon"
+                class="icon-lg"
+            />
         </template>
         <template #default="{ close }">
-            <ul class="list-unstyled mb-0">
-                <li
-                    v-for="option in themeOptions"
-                    :key="option.value"
+            <li
+                v-for="option in themeOptions"
+                :key="option.value"
+            >
+                <button
+                    type="button"
+                    class="dropdown-item d-flex align-items-center"
+                    :class="{ active: theme === option.value }"
+                    :aria-pressed="theme === option.value"
+                    @click="
+                        selectTheme(option.value);
+                        close(true);
+                    "
                 >
-                    <button
-                        type="button"
-                        class="dropdown-item d-flex align-items-center gap-2"
-                        :class="{ active: theme === option.value }"
-                        :aria-pressed="theme === option.value"
-                        @click="
-                            selectTheme(option.value);
-                            close(true);
-                        "
-                    >
-                        <Icon
-                            :name="option.icon"
-                            :size="20"
-                        />
-                        {{ option.label }}
-                    </button>
-                </li>
-            </ul>
+                    <Icon
+                        :name="option.icon"
+                        class="icon-lg me-3"
+                    />
+                    {{ option.label }}
+                </button>
+            </li>
         </template>
-    </HeaderDropdown>
+    </AppHeaderDropdown>
 </template>
