@@ -29,3 +29,5 @@ Homestead.yaml
 Thumbs.db
 
 /database/*.sqlite*
+
+/.claude/settings.local.json
