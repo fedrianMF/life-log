@@ -14,9 +14,10 @@ defineOptions({ layout: GuestLayout });
     >
         Demo only. This page does not submit data.
     </div>
-    <form
-        class="d-grid gap-3"
-        @submit.prevent
+    <!-- Visual reference only: password reset is not available. -->
+    <fieldset
+        disabled
+        class="d-grid gap-3 m-0 p-0 border-0"
     >
         <div>
             <label
@@ -38,7 +39,7 @@ defineOptions({ layout: GuestLayout });
         >
             Send reset link
         </button>
-    </form>
+    </fieldset>
     <div class="d-flex flex-wrap gap-3 mt-4">
         <Link
             href="/auth/login"

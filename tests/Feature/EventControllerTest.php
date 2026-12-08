@@ -49,6 +49,7 @@ class EventControllerTest extends TestCase
         ]);
 
         $response->assertRedirect(route('events.index'));
+        $response->assertSessionHas('success', 'Entry saved.');
         $event = Event::sole();
         $this->assertTrue($event->user->is($user));
         $this->assertSame('2026-11-25 01:30:00', $event->started_at->format('Y-m-d H:i:s'));
@@ -188,6 +189,7 @@ class EventControllerTest extends TestCase
         ]);
 
         $response->assertRedirect(route('events.index'));
+        $response->assertSessionHas('success', 'Entry updated.');
         $this->assertSame('Updated note', $event->refresh()->notes);
         $this->assertSame(2750, $event->data['amount_cents']);
     }
@@ -255,6 +257,40 @@ class EventControllerTest extends TestCase
         $this->assertDatabaseCount('events', 2);
         $this->assertModelExists($existingAttachment);
         Storage::disk('local')->assertExists($existingAttachment->path);
+    }
+
+    public function test_owner_can_delete_an_event_and_receives_confirmation(): void
+    {
+        $user = User::factory()->create();
+        $event = Event::factory()->expense()->for($user)->create();
+
+        $response = $this->actingAs($user)->delete(route('events.destroy', $event));
+
+        $response->assertRedirect(route('events.index'));
+        $response->assertSessionHas('success', 'Entry deleted.');
+        $this->assertModelMissing($event);
+    }
+
+    public function test_success_message_is_shared_once_after_saving_an_event(): void
+    {
+        $user = User::factory()->create();
+        $walkType = EventType::factory()->walk()->create();
+
+        $this->actingAs($user)->post(route('events.store'), [
+            'event_type_id' => $walkType->id,
+            'started_at' => '2026-11-24T21:30',
+            'data' => [],
+        ])->assertRedirect(route('events.index'));
+
+        $this->get(route('events.index'))->assertInertia(fn (Assert $page): Assert => $page
+            ->component('Events/Index', false)
+            ->where('flash.success', 'Entry saved.')
+        );
+
+        $this->get(route('events.index'))->assertInertia(fn (Assert $page): Assert => $page
+            ->component('Events/Index', false)
+            ->where('flash.success', null)
+        );
     }
 
     /** @return array<string, array{string}> */

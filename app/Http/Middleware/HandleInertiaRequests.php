@@ -31,6 +31,9 @@ class HandleInertiaRequests extends Middleware
             'app' => [
                 'userTimezone' => config('app.user_timezone'),
             ],
+            'flash' => [
+                'success' => fn (): ?string => $request->session()->get('success'),
+            ],
         ];
     }
 

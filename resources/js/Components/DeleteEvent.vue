@@ -90,13 +90,6 @@ function deleteEvent() {
                         {{ error }}
                     </p>
                 </div>
-                <p
-                    v-if="form.recentlySuccessful"
-                    class="mb-0"
-                    role="status"
-                >
-                    Entry deleted.
-                </p>
             </form>
         </div>
     </section>

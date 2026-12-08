@@ -14,9 +14,10 @@ defineOptions({ layout: GuestLayout });
     >
         Demo only. This page does not submit data.
     </div>
-    <form
-        class="d-grid gap-3"
-        @submit.prevent
+    <!-- Visual reference only: email confirmation is not available. -->
+    <fieldset
+        disabled
+        class="d-grid gap-3 m-0 p-0 border-0"
     >
         <p class="text-body-secondary mb-0">
             A confirmation message would appear in your inbox in a real application.
@@ -27,7 +28,7 @@ defineOptions({ layout: GuestLayout });
         >
             Resend demo email
         </button>
-    </form>
+    </fieldset>
     <div class="d-flex flex-wrap gap-3 mt-4">
         <Link
             href="/auth/login"

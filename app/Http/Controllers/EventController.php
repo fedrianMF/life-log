@@ -37,7 +37,7 @@ class EventController extends Controller
             $request->uploadedPhotos(),
         );
 
-        return to_route('events.index');
+        return to_route('events.index')->with('success', 'Entry saved.');
     }
 
     public function edit(Event $event): Response
@@ -58,7 +58,7 @@ class EventController extends Controller
             $request->removedAttachmentIds(),
         );
 
-        return to_route('events.index');
+        return to_route('events.index')->with('success', 'Entry updated.');
     }
 
     public function destroy(Event $event): RedirectResponse
@@ -66,6 +66,6 @@ class EventController extends Controller
         Gate::authorize('delete', $event);
         $this->eventService->deleteEvent($event);
 
-        return to_route('events.index');
+        return to_route('events.index')->with('success', 'Entry deleted.');
     }
 }

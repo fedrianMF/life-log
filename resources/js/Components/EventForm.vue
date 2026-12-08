@@ -219,6 +219,7 @@ function submitEvent() {
                                     id="started-at"
                                     v-model="form.started_at"
                                     type="datetime-local"
+                                    enterkeyhint="next"
                                     class="form-control"
                                     :class="{ 'is-invalid': form.errors['started_at'] }"
                                     :aria-invalid="form.errors['started_at'] ? true : undefined"
@@ -250,6 +251,7 @@ function submitEvent() {
                                     id="ended-at"
                                     v-model="form.ended_at"
                                     type="datetime-local"
+                                    enterkeyhint="next"
                                     class="form-control"
                                     :class="{ 'is-invalid': form.errors['ended_at'] }"
                                     :aria-invalid="form.errors['ended_at'] ? true : undefined"
@@ -280,6 +282,8 @@ function submitEvent() {
                                 v-model="form.notes"
                                 rows="2"
                                 maxlength="2000"
+                                autocapitalize="sentences"
+                                enterkeyhint="done"
                                 class="form-control"
                                 :class="{ 'is-invalid': form.errors['notes'] }"
                                 :aria-invalid="form.errors['notes'] ? true : undefined"
@@ -308,6 +312,13 @@ function submitEvent() {
                     />
 
                     <div class="event-form__actions">
+                        <p
+                            v-if="form.processing && form.progress"
+                            class="mb-2 text-center"
+                            role="status"
+                        >
+                            Uploading photos: {{ form.progress.percentage }}%
+                        </p>
                         <button
                             type="submit"
                             class="btn btn-primary btn-lg w-100"

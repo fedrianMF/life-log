@@ -12,6 +12,7 @@ const isDesktop = ref(false);
 const header = ref(null);
 
 const currentPath = computed(() => page.url.split('?')[0]);
+const successMessage = computed(() => page.props.flash?.success);
 
 let desktopQuery;
 
@@ -66,6 +67,13 @@ onBeforeUnmount(() => desktopQuery?.removeEventListener('change', handleBreakpoi
 
         <main class="body flex-grow-1">
             <div class="container-fluid px-3 px-lg-4 pb-4">
+                <p
+                    v-if="successMessage"
+                    class="alert alert-success"
+                    role="status"
+                >
+                    {{ successMessage }}
+                </p>
                 <slot />
             </div>
         </main>

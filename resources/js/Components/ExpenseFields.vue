@@ -38,6 +38,7 @@ defineExpose({ focusAmount: () => amountInput.value?.focus() });
                 v-model="expenseAmount"
                 type="number"
                 inputmode="decimal"
+                enterkeyhint="next"
                 min="0.01"
                 step="0.01"
                 class="form-control expense-amount"

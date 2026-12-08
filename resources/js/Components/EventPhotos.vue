@@ -75,11 +75,18 @@ async function resizePhoto(file) {
 }
 
 async function prepareSelectedPhotos(changeEvent) {
-    const selectedPhotoFiles = Array.from(changeEvent.target.files ?? []).slice(
-        0,
-        availablePhotoSlots.value,
-    );
+    const selectedPhotoFiles = Array.from(changeEvent.target.files ?? []);
     emit('clear-errors');
+
+    if (selectedPhotoFiles.length > availablePhotoSlots.value) {
+        emit(
+            'photo-error',
+            `Choose at most ${availablePhotoSlots.value} more ${availablePhotoSlots.value === 1 ? 'photo' : 'photos'}.`,
+        );
+        changeEvent.target.value = '';
+        return;
+    }
+
     isPreparingPhotos.value = true;
 
     try {
@@ -138,7 +145,7 @@ onBeforeUnmount(() => {
             class="photo-preview-grid mb-2"
         >
             <div
-                v-for="photo in visibleExistingPhotos"
+                v-for="(photo, index) in visibleExistingPhotos"
                 :key="photo.id"
                 class="photo-preview"
             >
@@ -150,7 +157,7 @@ onBeforeUnmount(() => {
                 <button
                     type="button"
                     class="photo-preview__remove app-tap-target"
-                    aria-label="Remove photo"
+                    :aria-label="`Remove existing photo ${index + 1}`"
                     @click="removeExistingPhoto(photo.id)"
                 >
                     <span
@@ -174,7 +181,7 @@ onBeforeUnmount(() => {
                 <button
                     type="button"
                     class="photo-preview__remove app-tap-target"
-                    aria-label="Remove photo"
+                    :aria-label="`Remove new photo ${index + 1}`"
                     @click="removeNewPhoto(index)"
                 >
                     <span

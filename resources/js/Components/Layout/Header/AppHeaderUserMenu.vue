@@ -14,18 +14,6 @@ const initials = computed(() =>
         .map((part) => part[0].toUpperCase())
         .join(''),
 );
-const accountItems = [
-    { label: 'Updates', icon: 'bell', badge: '8', badgeClass: 'bg-info' },
-    { label: 'Messages', icon: 'mail', badge: '42', badgeClass: 'bg-success' },
-    { label: 'Tasks', icon: 'task' },
-    { label: 'Comments', icon: 'comment' },
-];
-const settingsItems = [
-    { label: 'Profile', icon: 'user' },
-    { label: 'Settings', icon: 'settings' },
-    { label: 'Payments', icon: 'payment' },
-    { label: 'Projects', icon: 'project' },
-];
 </script>
 
 <template>
@@ -63,59 +51,6 @@ const settingsItems = [
             </span>
         </template>
         <template #default="{ close }">
-            <div
-                class="dropdown-header bg-body-tertiary text-body-secondary fw-semibold rounded-top mb-2"
-            >
-                Account
-            </div>
-            <a
-                v-for="item in accountItems"
-                :key="item.label"
-                href="#"
-                class="dropdown-item app-header-user-menu__item"
-                @click.prevent="close(true)"
-            >
-                <Icon
-                    :name="item.icon"
-                    class="me-2"
-                />
-                {{ item.label }}
-                <span
-                    v-if="item.badge"
-                    class="badge badge-sm ms-2"
-                    :class="item.badgeClass"
-                >
-                    {{ item.badge }}
-                </span>
-            </a>
-            <div class="dropdown-header bg-body-tertiary text-body-secondary fw-semibold my-2">
-                <div class="fw-semibold">Settings</div>
-            </div>
-            <a
-                v-for="item in settingsItems"
-                :key="item.label"
-                href="#"
-                class="dropdown-item app-header-user-menu__item"
-                @click.prevent="close(true)"
-            >
-                <Icon
-                    :name="item.icon"
-                    class="me-2"
-                />
-                {{ item.label }}
-            </a>
-            <div class="dropdown-divider"></div>
-            <a
-                href="#"
-                class="dropdown-item app-header-user-menu__item"
-                @click.prevent="close(true)"
-            >
-                <Icon
-                    name="lock"
-                    class="me-2"
-                />
-                Lock Account
-            </a>
             <Link
                 href="/logout"
                 method="post"
