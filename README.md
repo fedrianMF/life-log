@@ -10,7 +10,6 @@ Las reglas de desarrollo están en [`AGENTS.md`](AGENTS.md). Las notas técnicas
 - Inertia 3 y Vue 3.
 - CoreUI Free 5.
 - Vite 8.
-- SQLite en desarrollo.
 
 ## Instalación
 
@@ -20,7 +19,7 @@ La sesión de creación no tuvo acceso de red. La primera instalación generará
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
+# Configura la conexión a la base de datos en .env (DB_CONNECTION y DB_*, touch database/database.sqlite)
 php artisan migrate
 npm install
 npm run build

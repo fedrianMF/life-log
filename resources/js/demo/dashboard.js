@@ -1,0 +1,120 @@
+export const dashboardDemo = {
+    widgets: [
+        { label: 'Walks', value: '3', change: '+1 vs yesterday', color: 'primary', icon: 'walk' },
+        { label: 'Meals', value: '4', change: '+1 vs yesterday', color: 'info', icon: 'meal' },
+        {
+            label: 'Exercise',
+            value: '45 min',
+            change: '+15 min vs yesterday',
+            color: 'warning',
+            icon: 'exercise',
+        },
+        {
+            label: 'Expenses',
+            value: 'BOB 84.50',
+            change: '-BOB 12.00 vs yesterday',
+            color: 'danger',
+            icon: 'expense',
+        },
+    ],
+    activity: {
+        Day: {
+            period: 'Demo day',
+            rows: [
+                { label: 'Morning', count: '2 entries', detail: 'Walk and breakfast' },
+                { label: 'Afternoon', count: '3 entries', detail: 'Lunch, exercise and expense' },
+                { label: 'Evening', count: '2 entries', detail: 'Dinner and walk' },
+            ],
+            metrics: [
+                { label: 'Walks', value: '3', percent: 60, color: 'success' },
+                { label: 'Meals', value: '4', percent: 80, color: 'info' },
+                { label: 'Exercise', value: '1', percent: 20, color: 'warning' },
+                { label: 'Expenses', value: '1', percent: 20, color: 'danger' },
+                { label: 'Total entries', value: '7', percent: 70, color: 'primary' },
+            ],
+        },
+        Month: {
+            period: 'Demo month',
+            rows: [
+                { label: 'Week 1', count: '18 entries', detail: 'Walks, meals and exercise' },
+                { label: 'Week 2', count: '21 entries', detail: 'Meals and expenses' },
+                { label: 'Week 3', count: '16 entries', detail: 'Walks and meals' },
+            ],
+            metrics: [
+                { label: 'Walks', value: '14', percent: 70, color: 'success' },
+                { label: 'Meals', value: '24', percent: 80, color: 'info' },
+                { label: 'Exercise', value: '8', percent: 40, color: 'warning' },
+                { label: 'Expenses', value: '9', percent: 45, color: 'danger' },
+                { label: 'Total entries', value: '55', percent: 69, color: 'primary' },
+            ],
+        },
+        Year: {
+            period: 'Demo year',
+            rows: [
+                { label: 'January–April', count: '206 entries', detail: 'Daily activity' },
+                { label: 'May–August', count: '234 entries', detail: 'Daily activity' },
+                { label: 'September–December', count: '198 entries', detail: 'Daily activity' },
+            ],
+            metrics: [
+                { label: 'Walks', value: '156', percent: 78, color: 'success' },
+                { label: 'Meals', value: '283', percent: 94, color: 'info' },
+                { label: 'Exercise', value: '92', percent: 61, color: 'warning' },
+                { label: 'Expenses', value: '107', percent: 54, color: 'danger' },
+                { label: 'Total entries', value: '638', percent: 80, color: 'primary' },
+            ],
+        },
+    },
+    summaries: [
+        { label: 'Entries recorded', value: '7', detail: 'Demo day', color: 'primary' },
+        {
+            label: 'Total duration',
+            value: '2 h 15 min',
+            detail: 'Walks and exercise',
+            color: 'info',
+        },
+        { label: 'Total spent', value: 'BOB 84.50', detail: 'One expense', color: 'success' },
+    ],
+    week: [
+        { day: 'Monday', count: 4, percent: 50 },
+        { day: 'Tuesday', count: 6, percent: 75 },
+        { day: 'Wednesday', count: 3, percent: 38 },
+        { day: 'Thursday', count: 7, percent: 88 },
+        { day: 'Friday', count: 5, percent: 63 },
+        { day: 'Saturday', count: 8, percent: 100 },
+        { day: 'Sunday', count: 4, percent: 50 },
+    ],
+    recentEntries: [
+        {
+            id: 'demo-1',
+            type: 'Walk',
+            icon: 'walk',
+            date: 'Demo Monday, 08:15',
+            summary: 'Neighborhood walk',
+            detail: '35 min',
+        },
+        {
+            id: 'demo-2',
+            type: 'Meal',
+            icon: 'meal',
+            date: 'Demo Monday, 12:30',
+            summary: 'Lunch',
+            detail: '—',
+        },
+        {
+            id: 'demo-3',
+            type: 'Exercise',
+            icon: 'exercise',
+            date: 'Demo Tuesday, 17:45',
+            summary: 'Strength session',
+            detail: '45 min',
+        },
+        {
+            id: 'demo-4',
+            type: 'Expense',
+            icon: 'expense',
+            date: 'Demo Tuesday, 18:20',
+            summary: 'Groceries',
+            detail: 'BOB 84.50',
+        },
+    ],
+};

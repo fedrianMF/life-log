@@ -27,7 +27,7 @@ class AttachmentControllerTest extends TestCase
             'started_at' => '2026-11-24T12:30',
             'data' => ['meal' => 'lunch'],
             'photos' => [$photo],
-        ])->assertRedirect(route('home'));
+        ])->assertRedirect(route('events.index'));
 
         $attachment = Attachment::sole();
         $this->assertStringStartsWith("attachments/{$user->id}/", $attachment->path);
@@ -63,7 +63,7 @@ class AttachmentControllerTest extends TestCase
 
         $response = $this->actingAs($user)->delete(route('events.destroy', $event));
 
-        $response->assertRedirect(route('home'));
+        $response->assertRedirect(route('events.index'));
         Storage::disk('local')->assertMissing($attachment->path);
         $this->assertDatabaseMissing('attachments', ['id' => $attachment->id]);
         $this->assertDatabaseMissing('events', ['id' => $event->id]);

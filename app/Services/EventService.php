@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Event;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\UploadedFile;
@@ -14,9 +15,14 @@ class EventService
 {
     public function __construct(private readonly AttachmentService $attachmentService) {}
 
-    /** @return LengthAwarePaginator<int, Event> */
+    /** @return LengthAwarePaginator<int, array<string, mixed>> */
     public function paginateEvents(?User $user = null): LengthAwarePaginator
     {
+        $timeZone = config('app.user_timezone');
+        $todayDate = CarbonImmutable::now($timeZone);
+        $today = $todayDate->toDateString();
+        $yesterday = $todayDate->subDay()->toDateString();
+
         return Event::query()
             ->select(['id', 'event_type_id', 'started_at', 'ended_at', 'notes', 'data'])
             ->with([
@@ -31,7 +37,22 @@ class EventService
             ->orderByDesc('started_at')
             ->orderByDesc('id')
             ->paginate(30)
-            ->withQueryString();
+            ->withQueryString()
+            ->through(function (Event $event) use ($timeZone, $today, $yesterday): array {
+                $localDay = $event->started_at->copy()->setTimezone($timeZone)->toDateString();
+
+                $dayLabel = match ($localDay) {
+                    $today => 'Today',
+                    $yesterday => 'Yesterday',
+                    default => CarbonImmutable::parse($localDay)->format('D, M j'),
+                };
+
+                return [
+                    ...$event->toArray(),
+                    'local_day' => $localDay,
+                    'day_label' => $dayLabel,
+                ];
+            });
     }
 
     public function getEventForEditing(Event $event): Event
