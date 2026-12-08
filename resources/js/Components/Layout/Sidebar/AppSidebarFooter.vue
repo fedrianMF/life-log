@@ -31,8 +31,8 @@ const emit = defineEmits(['toggle-narrow']);
 .sidebar-toggler::before {
     top: 50%;
     left: 50%;
-    width: calc(var(--cui-sidebar-toggler-width) + 0.5rem);
-    height: calc(var(--cui-sidebar-toggler-height) + 0.5rem);
+    width: calc(var(--cui-sidebar-toggler-width) + var(--ll-space-2));
+    height: calc(var(--cui-sidebar-toggler-height) + var(--ll-space-2));
     translate: -50% -50%;
 }
 </style>

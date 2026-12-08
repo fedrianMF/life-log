@@ -54,7 +54,17 @@ defineOptions({ layout: GuestLayout });
         </button>
     </form>
     <div class="d-flex flex-wrap gap-3 mt-4">
-        <Link href="/template/auth/password-changed">View success example</Link>
-        <Link href="/">Dashboard</Link>
+        <Link
+            href="/template/auth/password-changed"
+            class="app-tap-target"
+        >
+            View success example
+        </Link>
+        <Link
+            href="/"
+            class="app-tap-target"
+        >
+            Dashboard
+        </Link>
     </div>
 </template>

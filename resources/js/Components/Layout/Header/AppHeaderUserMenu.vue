@@ -134,10 +134,6 @@ const settingsItems = [
 </template>
 
 <style scoped>
-.app-header-user-menu__item {
-    min-block-size: 0;
-}
-
 .app-header-account-details {
     min-inline-size: 0;
     max-inline-size: 11rem;

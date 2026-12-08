@@ -27,7 +27,7 @@ const currentActivity = computed(() => props.activity[selectedRange.value]);
                     <div class="small text-body-secondary">{{ currentActivity.period }}</div>
                 </div>
                 <div
-                    class="btn-group"
+                    class="d-flex gap-2"
                     role="group"
                     aria-label="Activity range"
                 >

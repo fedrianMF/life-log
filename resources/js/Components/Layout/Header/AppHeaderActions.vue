@@ -12,7 +12,7 @@ const actions = [
 </script>
 
 <template>
-    <ul class="header-nav ms-auto">
+    <ul class="header-nav ms-auto gap-2">
         <AppHeaderAction
             v-for="action in actions"
             :key="action.label"

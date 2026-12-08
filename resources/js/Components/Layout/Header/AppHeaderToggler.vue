@@ -25,6 +25,6 @@ defineExpose({ focus: () => button.value?.focus() });
 
 <style scoped>
 .header-toggler {
-    margin-inline-start: -14px;
+    margin-inline-start: calc(-1 * var(--ll-header-toggle-inset));
 }
 </style>

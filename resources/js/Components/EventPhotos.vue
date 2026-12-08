@@ -125,7 +125,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div class="mb-4">
+    <div class="event-photos mb-4">
         <span
             ref="photoHeading"
             class="form-label d-block"
@@ -149,12 +149,12 @@ onBeforeUnmount(() => {
                 />
                 <button
                     type="button"
-                    class="photo-remove app-tap-target"
+                    class="photo-preview__remove app-tap-target"
                     aria-label="Remove photo"
                     @click="removeExistingPhoto(photo.id)"
                 >
                     <span
-                        class="photo-remove-icon"
+                        class="photo-preview__remove-icon"
                         aria-hidden="true"
                     >
                         ×
@@ -173,12 +173,12 @@ onBeforeUnmount(() => {
                 />
                 <button
                     type="button"
-                    class="photo-remove app-tap-target"
+                    class="photo-preview__remove app-tap-target"
                     aria-label="Remove photo"
                     @click="removeNewPhoto(index)"
                 >
                     <span
-                        class="photo-remove-icon"
+                        class="photo-preview__remove-icon"
                         aria-hidden="true"
                     >
                         ×
@@ -199,7 +199,7 @@ onBeforeUnmount(() => {
             v-if="availablePhotoSlots > 0"
             ref="addPhotoButton"
             type="button"
-            class="btn btn-outline-secondary photo-button"
+            class="btn btn-outline-secondary app-tap-target event-photos__add-button"
             :aria-invalid="photoError ? true : undefined"
             :aria-describedby="photoError ? 'photo-error' : undefined"
             :disabled="isPreparingPhotos"
@@ -225,26 +225,24 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.photo-button {
-    display: inline-flex;
-    gap: 0.5rem;
-    align-items: center;
+.event-photos__add-button {
+    gap: var(--ll-space-2);
 }
 
 .photo-preview {
     position: relative;
 }
 
-.photo-remove {
+.photo-preview__remove {
     position: absolute;
-    inset-block-start: -0.5rem;
-    inset-inline-end: -0.5rem;
+    inset-block-start: calc(-1 * var(--ll-space-2));
+    inset-inline-end: calc(-1 * var(--ll-space-2));
     padding: 0;
     background: transparent;
     border: 0;
 }
 
-.photo-remove-icon {
+.photo-preview__remove-icon {
     display: grid;
     place-items: center;
     inline-size: 2rem;

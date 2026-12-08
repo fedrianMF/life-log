@@ -4,6 +4,15 @@
     --cui-primary-rgb: 80, 70, 229;
     --ll-sidebar-width: 18rem;
     --ll-tap-size: 2.75rem;
+    --ll-space-2: 0.5rem;
+    --ll-space-3: 0.75rem;
+    --ll-space-4: 1rem;
+    --ll-space-row: 0.875rem;
+    --ll-space-section: 2rem;
+    --ll-focus-outline-offset: 0.125rem;
+    --ll-header-toggle-inset: 0.875rem;
+    --ll-header-row-height: 4rem;
+    --ll-capture-action-clearance: 6rem;
     --ll-event-expense-color: #146c43;
     --ll-event-expense-bg: #d1e7dd;
     --ll-event-meal-color: #a33b00;
@@ -62,7 +71,7 @@ a {
 a:focus-visible,
 button:focus-visible {
     outline: var(--cui-focus-ring-width) solid var(--cui-focus-ring-color);
-    outline-offset: 2px;
+    outline-offset: var(--ll-focus-outline-offset);
 }
 
 .btn,
@@ -71,6 +80,20 @@ button:focus-visible {
 .dropdown-item,
 .app-tap-target {
     min-inline-size: var(--ll-tap-size);
+    min-block-size: var(--ll-tap-size);
+}
+
+.form-check-label {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--ll-tap-size);
+}
+
+.form-check-input {
+    margin-block-start: calc((var(--ll-tap-size) - 1em) / 2);
+}
+
+.form-range {
     min-block-size: var(--ll-tap-size);
 }
 
@@ -88,17 +111,17 @@ button:focus-visible {
 .capture-type-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: var(--ll-space-3);
 }
 
 .capture-type-button {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: var(--ll-space-3);
     align-items: flex-start;
     justify-content: space-between;
     min-height: 6.75rem;
-    padding: 1rem;
+    padding: var(--ll-space-4);
     color: var(--cui-body-color);
     text-align: left;
 }
@@ -148,7 +171,7 @@ button:focus-visible {
 .photo-preview-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--ll-space-2);
 }
 
 .event-photo {

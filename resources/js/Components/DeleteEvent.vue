@@ -106,7 +106,7 @@ function deleteEvent() {
 .delete-confirmation {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: var(--ll-space-4);
     align-items: center;
     justify-content: space-between;
 }

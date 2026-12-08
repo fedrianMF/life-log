@@ -119,8 +119,8 @@ function submitEvent() {
 </script>
 
 <template>
-    <div class="event-form-shell">
-        <div class="card event-form-card">
+    <div class="event-form">
+        <div class="card event-form__card">
             <div class="card-body p-3 p-sm-4">
                 <EventTypePicker
                     v-if="!activeEventType"
@@ -132,7 +132,7 @@ function submitEvent() {
                 <form
                     ref="formElement"
                     v-show="activeEventType"
-                    class="event-form"
+                    class="event-form__fields"
                     @submit.prevent="submitEvent"
                 >
                     <template v-if="activeEventType">
@@ -145,7 +145,7 @@ function submitEvent() {
                         >
                             {{ form.errors.event_type_id || form.errors.data }}
                         </p>
-                        <div class="event-form-heading">
+                        <div class="event-form__heading">
                             <span
                                 class="event-type-icon"
                                 :class="`event-type-${activeEventType.slug}`"
@@ -307,7 +307,7 @@ function submitEvent() {
                         @photo-error="form.setError('photos', $event)"
                     />
 
-                    <div class="event-form-actions">
+                    <div class="event-form__actions">
                         <button
                             type="submit"
                             class="btn btn-primary btn-lg w-100"
@@ -332,43 +332,44 @@ function submitEvent() {
 </template>
 
 <style scoped>
-.event-form-shell {
+.event-form {
     max-width: 38rem;
     margin: 0 auto;
 }
 
-.event-form-card {
+.event-form__card {
     overflow: visible;
 }
 
-.event-form {
-    padding-bottom: 5rem;
+.event-form__fields {
+    padding-block-end: calc(var(--ll-capture-action-clearance) + env(safe-area-inset-bottom));
 }
 
-.event-form-heading {
+.event-form__heading {
     display: flex;
-    gap: 0.875rem;
+    gap: var(--ll-space-row);
     align-items: center;
     margin-bottom: 1.5rem;
 }
 
-.event-form-actions {
+.event-form__actions {
     position: fixed;
-    inset-block-end: calc(var(--ll-mobile-nav-height) + env(safe-area-inset-bottom));
+    inset-block-end: 0;
     inset-inline: 0;
     z-index: 1020;
-    padding: 0.75rem 1rem;
+    padding: var(--ll-space-3) var(--ll-space-4);
+    padding-block-end: calc(var(--ll-space-3) + env(safe-area-inset-bottom));
     background: color-mix(in srgb, var(--cui-body-bg) 94%, transparent);
     border-top: var(--cui-border-width) solid var(--cui-border-color);
     backdrop-filter: blur(0.75rem);
 }
 
 @media (width >= 992px) {
-    .event-form {
-        padding-bottom: 0;
+    .event-form__fields {
+        padding-block-end: 0;
     }
 
-    .event-form-actions {
+    .event-form__actions {
         position: static;
         padding: 0;
         background: transparent;

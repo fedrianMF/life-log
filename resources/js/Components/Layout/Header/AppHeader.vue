@@ -53,6 +53,6 @@ defineExpose({ focusNavigationToggle: () => navigationToggle.value?.focus() });
 
 <style scoped>
 .app-header__top {
-    min-height: calc(4rem + 1px);
+    min-height: calc(var(--ll-header-row-height) + var(--cui-border-width));
 }
 </style>

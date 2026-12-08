@@ -24,7 +24,7 @@ import Icon from '../../Icon.vue';
 .header-search {
     flex-basis: 100%;
     order: 1;
-    margin-block: 0.5rem;
+    margin-block: var(--ll-space-2);
 }
 
 @media (width >= 992px) {

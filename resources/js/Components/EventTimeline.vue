@@ -93,10 +93,10 @@ function summarizeEvent(event) {
         <section
             v-for="group in groups"
             :key="group.date"
-            class="timeline-day"
+            class="timeline__day"
         >
-            <h2 class="timeline-day-heading">{{ group.label }}</h2>
-            <div class="timeline-list card list-group list-group-flush">
+            <h2 class="timeline__day-heading">{{ group.label }}</h2>
+            <div class="timeline__list card list-group list-group-flush">
                 <Link
                     v-for="event in group.events"
                     :key="event.id"
@@ -112,11 +112,11 @@ function summarizeEvent(event) {
                             :size="24"
                         />
                     </span>
-                    <span class="timeline-row-content">
-                        <span class="timeline-row-heading">
+                    <span class="timeline-row__content">
+                        <span class="timeline-row__heading">
                             <strong>{{ event.type.name }}</strong>
                             <time
-                                class="timeline-row-time"
+                                class="timeline-row__time"
                                 :datetime="event.started_at"
                             >
                                 {{ event.localTime }}
@@ -124,25 +124,25 @@ function summarizeEvent(event) {
                         </span>
                         <span
                             v-if="event.summary"
-                            class="timeline-summary"
+                            class="timeline-row__summary"
                         >
                             {{ event.summary }}
                         </span>
                         <span
                             v-if="event.notes"
-                            class="timeline-notes"
+                            class="timeline-row__notes"
                         >
                             {{ event.notes }}
                         </span>
                         <span
                             v-if="event.attachments.length"
-                            class="timeline-photos photo-preview-grid"
+                            class="timeline-row__photos photo-preview-grid"
                         >
                             <img
                                 v-for="photo in event.attachments"
                                 :key="photo.id"
                                 :src="`/attachments/${photo.id}`"
-                                class="timeline-photo event-photo"
+                                class="timeline-row__photo event-photo"
                                 alt=""
                                 loading="lazy"
                             />
@@ -232,53 +232,53 @@ function summarizeEvent(event) {
 
 .timeline-empty {
     max-width: 40rem;
-    margin: clamp(2rem, 8vh, 5rem) auto 2rem;
+    margin: clamp(var(--ll-space-section), 8vh, 5rem) auto var(--ll-space-section);
     text-align: center;
 }
 
-.timeline-day + .timeline-day {
-    margin-top: 2rem;
+.timeline__day + .timeline__day {
+    margin-top: var(--ll-space-section);
 }
 
-.timeline-day-heading {
+.timeline__day-heading {
     margin: 0 0 0.625rem;
     font-size: 0.875rem;
     font-weight: 700;
     color: var(--cui-secondary-color);
 }
 
-.timeline-list {
+.timeline__list {
     overflow: hidden;
 }
 
 .timeline-row {
     display: flex;
-    gap: 0.875rem;
+    gap: var(--ll-space-row);
     min-height: 5.25rem;
-    padding: 1rem;
+    padding: var(--ll-space-4);
     color: var(--cui-body-color);
     text-decoration: none;
 }
 
-.timeline-row-content {
+.timeline-row__content {
     flex: 1;
     min-width: 0;
 }
 
-.timeline-row-heading {
+.timeline-row__heading {
     display: flex;
-    gap: 1rem;
+    gap: var(--ll-space-4);
     justify-content: space-between;
 }
 
-.timeline-row-time {
+.timeline-row__time {
     flex: 0 0 auto;
     font-size: 0.875rem;
     color: var(--cui-secondary-color);
 }
 
-.timeline-summary,
-.timeline-notes {
+.timeline-row__summary,
+.timeline-row__notes {
     display: block;
     margin-top: 0.2rem;
     overflow: hidden;
@@ -286,16 +286,16 @@ function summarizeEvent(event) {
     white-space: nowrap;
 }
 
-.timeline-notes {
+.timeline-row__notes {
     font-size: 0.875rem;
     color: var(--cui-secondary-color);
 }
 
-.timeline-photos {
-    margin-top: 0.75rem;
+.timeline-row__photos {
+    margin-top: var(--ll-space-3);
 }
 
-.timeline-photo {
+.timeline-row__photo {
     width: 3.25rem;
     height: 3.25rem;
     border-radius: var(--cui-border-radius-lg);

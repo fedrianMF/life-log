@@ -23,7 +23,17 @@ defineOptions({ layout: GuestLayout });
         </p>
     </form>
     <div class="d-flex flex-wrap gap-3 mt-4">
-        <Link href="/auth/login">Back to login</Link>
-        <Link href="/">Dashboard</Link>
+        <Link
+            href="/auth/login"
+            class="app-tap-target"
+        >
+            Back to login
+        </Link>
+        <Link
+            href="/"
+            class="app-tap-target"
+        >
+            Dashboard
+        </Link>
     </div>
 </template>

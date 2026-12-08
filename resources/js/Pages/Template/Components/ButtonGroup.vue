@@ -15,7 +15,7 @@ defineOptions({ layout: AppLayout });
         <div class="card-header"><strong>Button group</strong></div>
         <div class="card-body d-grid gap-4">
             <div
-                class="btn-group"
+                class="d-inline-flex gap-2"
                 role="group"
                 aria-label="Example button group"
             >
@@ -44,7 +44,7 @@ defineOptions({ layout: AppLayout });
                 aria-label="Example toolbar"
             >
                 <div
-                    class="btn-group"
+                    class="d-inline-flex gap-2"
                     role="group"
                     aria-label="First group"
                 >
@@ -68,7 +68,7 @@ defineOptions({ layout: AppLayout });
                     </button>
                 </div>
                 <div
-                    class="btn-group"
+                    class="d-inline-flex gap-2"
                     role="group"
                     aria-label="Second group"
                 >
@@ -87,7 +87,7 @@ defineOptions({ layout: AppLayout });
                 </div>
             </div>
             <div
-                class="btn-group-vertical"
+                class="d-inline-flex flex-column gap-2"
                 role="group"
                 aria-label="Vertical button group"
             >
