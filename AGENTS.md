@@ -11,7 +11,7 @@ These rules take precedence over the Laravel Boost guidelines below.
 
 Read the docs the task needs before you start. Skip the rest.
 
-- **Vue component, page, layout or style**: `.agents/docs/frontend.md`, plus the skill that matches the work (`vue-inertia-frontend`, `vue-componentization` or `coreui-styling`).
+- **Vue component, page, layout or style**: `.agents/docs/frontend.md`, plus the skills that match the work (`vue-best-practices`, `inertia-vue-best-practices`, `css-styling`, `web-accessibility-forms`).
 - **Controller, service, model, route, migration or policy**: `.agents/docs/architecture.md` and `.agents/docs/code-conventions.md`.
 - **New or changed tests**: `.agents/docs/testing.md`.
 - **A feature that spans both**: the docs for each part.
@@ -40,8 +40,8 @@ Read the docs the task needs before you start. Skip the rest.
 ## Frontend
 
 - Before creating, reviewing or modifying anything under `resources/js/` or `resources/css/`, you MUST read `.agents/docs/frontend.md` completely and follow it.
-- Activate the skills `vue-inertia-frontend`, `vue-componentization` and `coreui-styling` for the matching work.
-- Non-negotiable: Vue 3 with `<script setup>`; CoreUI Free by CSS classes only (no `@coreui/vue`, no Tailwind, no CoreUI JavaScript plugins); icons only through `Components/Icon.vue`; all UI text in English; login is Google only; mobile first with 44px tap targets.
+- The skills give generic best practices; `frontend.md` holds this project's decisions and values, and wins when they differ.
+- Non-negotiable: Vue 3 `<script setup>`, CoreUI Free through CSS only, no new CSS framework or component library.
 
 ## Data & security
 

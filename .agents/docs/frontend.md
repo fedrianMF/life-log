@@ -1,20 +1,46 @@
 # Frontend rules for Life Log
 
-These are the project's decisions for `resources/js/` and `resources/css/`. The general Vue, CoreUI and componentization guidance lives in the skills `vue-inertia-frontend`, `vue-componentization` and `coreui-styling`. Read this file completely before creating or modifying frontend code. When a skill and this file disagree, this file wins.
+These are this project's decisions and values for `resources/js/` and `resources/css/`. The generic practices live in the skills:
 
-## Priority
+- `vue-best-practices`: components, props and events, reactivity, extraction, layouts and pages.
+- `inertia-vue-best-practices`: forms, links, shared props, persistent layouts, dates.
+- `css-styling`: tokens, naming, responsive, dark mode, touch targets (CoreUI details in its `references/coreui.md`).
+- `web-accessibility-forms`: semantics, focus, errors, destructive actions, fast mobile forms.
+
+Read this file completely before creating or modifying frontend code. When a skill and this file disagree, this file wins.
+
+## Priority: capture speed
 
 A common entry (a walk, a meal, an expense) must take **under 15 seconds on a phone**. Do not add steps to the capture flow for any reason that is not the entry itself.
+
+For every change to the capture flow:
+
+- The most common type (walk) needs the fewest taps. Count the taps for a walk before and after the change and report both numbers.
+- Add no new required field to the walk entry.
+- Keep the save action visible without scrolling at 375px.
+- Default the time to now.
+- Meal photos: preview each photo, let the user remove it before saving, compress large photos in the browser before upload, and enforce the photo limit in the UI and on the server.
+- After a successful save, redirect to the timeline and confirm with visible text.
 
 ## Stack
 
 - Vue 3 single-file components with `<script setup>`. Composition API only.
 - Inertia for every page. No internal JSON API for the UI.
-- CoreUI Free through its CSS only (`@coreui/coreui`, already a dependency). Use the CSS classes and `--cui-*` variables.
+- CoreUI Free through its CSS only (`@coreui/coreui`). Use its classes and `--cui-*` variables.
 - Do not add `@coreui/vue`, Tailwind or any other CSS framework or component library.
-- Do not use CoreUI's JavaScript plugins (`data-coreui-*` attributes, the bundle's `coreui.Dropdown`, `coreui.Modal`, and so on). Build the behavior with Vue state and the same CSS classes.
+- Do not use CoreUI's JavaScript plugins (`data-coreui-*` attributes, `coreui.Dropdown`, `coreui.Modal`, and so on). Build the behavior with Vue state and the same CSS classes.
 - Icons only through `resources/js/Components/Icon.vue`, which uses `@coreui/icons`. Do not import `@coreui/icons` anywhere else.
 - Do not add a dependency without asking.
+
+## URLs and forms
+
+- Forms and links use literal paths, such as `form.post('/events')` or `` form.delete(`/events/${id}`) ``. The project has no Ziggy or Wayfinder; do not add one without asking.
+- Use Inertia's `useForm` for every form, with `form.processing` disabling the submit button and errors shown next to the field.
+
+## Dates and timezones
+
+- The backend stores timestamps in UTC and shares `config('app.user_timezone')` (`America/La_Paz`) with the frontend as `page.props.app.userTimezone`.
+- The frontend formats every date with that timezone through `resources/js/dateTime.js`. Never use the browser's timezone, and do not compute the user's day in the browser.
 
 ## Language
 
@@ -26,7 +52,6 @@ A common entry (a walk, a meal, an expense) must take **under 15 seconds on a ph
 - `AppLayout` wraps the signed-in application: sidebar, header, body, footer.
 - `GuestLayout` wraps the signed-out pages: a centered card with the brand above it.
 - Pages declare their layout with `defineOptions({ layout: ... })`.
-- A layout never reads the current page name. Content that belongs to one page lives in that page.
 
 ## Authentication
 
@@ -34,43 +59,29 @@ A common entry (a walk, a meal, an expense) must take **under 15 seconds on a ph
 - Other controls on the login page (email, password, remember me, other providers) may appear for layout purposes only. They sit inside a `<fieldset disabled>` with a comment saying why, and they never submit.
 - Do not add a flow that stores or checks a password.
 
-## Components
+## Component folders
 
-- Follow the `vue-componentization` skill for every extraction.
 - Domain components live in `resources/js/Components/<Domain>/`, for example `Events/`, `Dashboard/`, `Auth/`.
 - Layout pieces (sidebar, header, footer, breadcrumb, menus) live in `resources/js/Components/Layout/`.
 - Shared UI used by more than one domain lives in `resources/js/Components/Ui/`, and only after a second domain uses it.
-- Keep the page thin: it composes components and receives data from Inertia.
 
-## Styling and responsive
+## Styling values
 
-- Mobile first. Design for 375px, then extend to tablet and desktop.
-- Every interactive element has a touch target of at least 44px. The shared class `app-tap-target` gives that minimum.
-- Dark mode works everywhere. The theme is set on `<html>` with `data-coreui-theme`.
-- Respect `prefers-reduced-motion`.
-- Keep styles in `resources/css/app.css` for shared tokens and shell rules. A component may use a scoped `<style>` block for rules that only it uses.
-- The current visual reference is the CoreUI Free template in `Docs/coreui-free-bootstrap/`: dark sidebar, white header with a border, primary `#5046e5`. This is temporary. It will change in a later phase, so do not restyle beyond what a task asks for.
-- `Docs/coreui-free-bootstrap/` is a local reference only. It is excluded from git. Copy classes and markup from it, never its heavy assets.
-
-## Accessibility
-
-- Use semantic elements: `button` for actions, `a` for navigation, `label` linked to every control, `nav` and `main` for regions.
-- Every control has an accessible name. Icon-only controls get an `aria-label`.
-- Focus is visible. Modals and menus move focus in, trap it while open, and close with Escape.
-- Errors are linked to their field with `aria-describedby`.
-
-## Forms and capture
-
-- Use Inertia's `useForm` for every form. Show processing state and errors next to the field.
-- Dates and times in the UI are formatted in `config('app.user_timezone')` as delivered by the backend. Do not compute the user's day in the browser.
-- Keep the capture form short: the most common type (walk) must need the fewest taps.
+- Mobile first. Design for **375px**, then extend to tablet and desktop with CoreUI's breakpoints (`lg` is 992px).
+- Tap targets are at least **44px**. Use the token `--ll-tap-size: 2.75rem` and the shared class `app-tap-target`, both in `resources/css/app.css`.
+- Project tokens use the prefix **`--ll-`** and live on `:root` in `resources/css/app.css`.
+- Each event type has its own foreground and background tokens (`--ll-event-<type>-color` and `--ll-event-<type>-bg`), with the light values on `:root` and the dark values under `[data-coreui-theme='dark']`. Each pair meets WCAG contrast, and the type is always shown with its icon and label, never by color alone.
+- Dark mode works everywhere. The theme is set on `<html>` with `data-coreui-theme`; the preference is stored in `localStorage` under `life-log-theme`.
+- Keep shared tokens and shell rules in `resources/css/app.css`. A component uses a scoped `<style>` block for rules only it uses.
+- The current visual reference is the CoreUI Free template in `Docs/coreui-free-bootstrap/`: dark sidebar, white header with a border, primary `#5046e5`. This is temporary and will change in a later phase, so do not restyle beyond what a task asks for.
+- `Docs/coreui-free-bootstrap/` is a local reference only and is excluded from git. Copy classes and markup from it, never its heavy assets.
 
 ## Verification
 
 Before finishing a frontend task, run and report:
 
 ```bash
-npm run format          # or npm run format:check to only check
+npm run format:check    # npm run format to fix
 npm run lint:css
 npm run build
 ```
