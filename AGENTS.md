@@ -7,36 +7,46 @@ Top priority: a common entry must take **under 15 seconds on a phone**.
 
 These rules take precedence over the Laravel Boost guidelines below.
 
+## Docs by task
+
+Read the docs the task needs before you start. Skip the rest.
+
+- **Vue component, page, layout or style**: `.agents/docs/frontend.md`, plus the skills that match the work (`vue-best-practices`, `inertia-vue-best-practices`, `css-styling`, `web-accessibility-forms`).
+- **Controller, service, model, route, migration or policy**: `.agents/docs/architecture.md` and `.agents/docs/code-conventions.md`.
+- **New or changed tests**: `.agents/docs/testing.md`.
+- **A feature that spans both**: the docs for each part.
+- **A prompt in `Docs/prompts/`**: the files that prompt lists.
+
 ## Commands
 
-- Tests: `php artisan test --compact` (one file: `--filter=ClassName`). Tests run on PostgreSQL (`Life-Log_testing`).
+- Tests: `php artisan test --compact` (one file: `--filter=ClassName`).
 - PHP format: `vendor/bin/pint --dirty` (CI runs `vendor/bin/pint --test`).
 - JS/Vue/CSS format: `npm run format` (CI runs `npm run format:check`).
+- CSS lint (includes Vue `<style>` blocks): `npm run lint:css`.
 - Build: `npm run build`. Dev: `composer run dev`, or `php artisan serve` at `http://localhost:8000`.
 - Before finishing a task, run the tests closest to the change, Pint, `format:check` and `build`, and report anything you could not run.
 
 ## Architecture
 
+- Before creating, reviewing or modifying Laravel backend code under `app/`, `routes/` or `database/`, you MUST read `.agents/docs/architecture.md` and `.agents/docs/code-conventions.md` completely and follow them.
+- Before creating, reviewing or modifying tests, you MUST also read `.agents/docs/testing.md` completely and follow it.
 - Small modular Laravel monolith. Inertia + Vue pages, no internal API.
 - Thin controllers + FormRequest + Policy. Named routes.
 - Events are the source of truth. Daily summaries are derived data and can always be regenerated.
-- Store timestamps in UTC. Compute the user's "day" with `config('app.user_timezone')` (America/La_Paz).
+- Store timestamps in UTC. Compute the user's "day" with `config('app.user_timezone')` (`America/La_Paz`).
 - Money is stored as integer cents plus an ISO currency (default BOB).
-- Type-specific event fields live in `events.data` (jsonb) during the trial. Validation rules per type live in one place. Don't build generic form builders.
-- Don't add layers, repositories or services without a real, current need.
+- Type-specific event fields live in `events.data` (`jsonb`) during the trial. Validation rules per type live in one place. Don't build generic form builders.
 
 ## Frontend
 
-- All UI text in English.
-- Vue 3 Composition API. CoreUI Free by CSS classes only. Do not add `@coreui/vue` or Tailwind.
-- Icons through `resources/js/Components/Icon.vue` with `@coreui/icons`. Pages use persistent layouts (`AppLayout`, `GuestLayout`).
-- Mobile-first: tap targets of at least 44px. Keyboard, focus and ARIA on interactive components.
+- Before creating, reviewing or modifying anything under `resources/js/` or `resources/css/`, you MUST read `.agents/docs/frontend.md` completely and follow it.
+- The skills give generic best practices; `frontend.md` holds this project's decisions and values, and wins when they differ.
+- Non-negotiable: Vue 3 `<script setup>`, CoreUI Free through CSS only, no new CSS framework or component library.
 
 ## Data & security
 
 - The repository is **public**. Never commit secrets, real personal data or real photos.
 - Never read, modify or print `.env`. Use `.env.example` for new keys, with empty values.
-- Login is Google only (Socialite + `ALLOWED_EMAILS`). Don't reintroduce passwords.
 - `email_verified_at` is set when a user is created and never changes.
 - Every query is scoped to the authenticated user and every action is authorized with a Policy. Tests must prove a user cannot touch another user's data.
 - Photos go on the private `local` disk and are served through an authorized route, never from `public`.
@@ -65,6 +75,7 @@ These rules take precedence over the Laravel Boost guidelines below.
 This application is a Laravel application running on PHP 8.4. Always use the APIs that match the installed major version of each package — do not assume a version.
 
 Before relying on a package's API, confirm its installed version:
+
 - PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package.
 - JS packages: check `package.json` for the installed versions.
 
@@ -135,7 +146,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 - Execute PHP in app context for debugging and testing code. Do not create models without user approval, prefer tests with factories instead. Prefer existing Artisan commands over custom tinker code.
 - Always use single quotes to prevent shell expansion: `php artisan tinker --execute 'Your::code();'`
-  - Double quotes for PHP strings inside: `php artisan tinker --execute 'User::where("active", true)->count();'`
+    - Double quotes for PHP strings inside: `php artisan tinker --execute 'User::where("active", true)->count();'`
 
 === php rules ===
 

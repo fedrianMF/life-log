@@ -6,20 +6,26 @@
         "build": "vite build",
         "dev": "vite",
         "format": "prettier --write \"resources/**/*.{css,js,vue}\" vite.config.js",
-        "format:check": "prettier --check \"resources/**/*.{css,js,vue}\" vite.config.js"
+        "format:check": "prettier --check \"resources/**/*.{css,js,vue}\" vite.config.js",
+        "lint:css": "stylelint \"resources/**/*.{css,vue}\""
     },
     "dependencies": {
         "@coreui/coreui": "^5.9.1",
         "@coreui/icons": "^3.1.0",
         "@inertiajs/vite": "^3.11.0",
         "@inertiajs/vue3": "^3.11.0",
+        "simplebar": "^6.3.3",
         "vue": "^3.5.45"
     },
     "devDependencies": {
         "@vitejs/plugin-vue": "^6.0.11",
         "concurrently": "^10.0.3",
         "laravel-vite-plugin": "^3.2.1",
+        "postcss-html": "^2.0.1",
         "prettier": "3.10.1",
+        "stylelint": "^18.2.0",
+        "stylelint-config-recess-order": "^7.10.2",
+        "stylelint-config-standard": "^41.1.0",
         "vite": "^8.3.8"
     },
     "optionalDependencies": {

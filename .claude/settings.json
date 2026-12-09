@@ -1,0 +1,44 @@
+{
+    "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "permissions": {
+        "allow": [
+            "Bash(php artisan test:*)",
+            "Bash(vendor/bin/pint:*)",
+            "Bash(npm run format)",
+            "Bash(npm run format:check)",
+            "Bash(npm run lint:css)",
+            "Bash(npm run build)"
+        ],
+        "deny": [
+            "Read(./.env)",
+            "Read(./.env.backup)",
+            "Read(./.env.local)",
+            "Read(./.env.production)",
+            "Read(./.env.testing)",
+            "Edit(./.env)",
+            "Edit(./.env.backup)",
+            "Edit(./.env.local)",
+            "Edit(./.env.production)",
+            "Edit(./.env.testing)",
+            "Bash(cat .env:*)",
+            "Bash(php artisan migrate:fresh:*)",
+            "Bash(php artisan db:wipe:*)",
+            "Bash(php artisan optimize:*)",
+            "Bash(git push --force:*)",
+            "Bash(git push -f:*)"
+        ]
+    },
+    "hooks": {
+        "PostToolUse": [
+            {
+                "matcher": "Edit|MultiEdit|Write",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format-edited-file.sh"
+                    }
+                ]
+            }
+        ]
+    }
+}
