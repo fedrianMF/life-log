@@ -10,6 +10,7 @@ const props = defineProps({
     currentPath: { type: String, required: true },
     isDesktop: { type: Boolean, required: true },
     open: { type: Boolean, required: true },
+    hidden: { type: Boolean, required: true },
     narrow: { type: Boolean, required: true },
 });
 const emit = defineEmits(['close', 'toggle-narrow']);
@@ -29,8 +30,8 @@ watch(
     <aside
         id="app-sidebar"
         class="sidebar sidebar-dark sidebar-fixed border-end"
-        :class="{ show: open, 'sidebar-narrow': isDesktop && narrow }"
-        :inert="!isDesktop && !open"
+        :class="{ show: open, hide: isDesktop && hidden, 'sidebar-narrow': isDesktop && narrow }"
+        :inert="(isDesktop && hidden) || (!isDesktop && !open)"
         aria-label="Primary navigation"
         @keydown.esc="emit('close')"
     >

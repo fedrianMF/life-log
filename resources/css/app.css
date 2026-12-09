@@ -2,7 +2,7 @@
     /* Light look of the CoreUI Bootstrap "bright" demo. */
     --cui-primary: #5046e5;
     --cui-primary-rgb: 80, 70, 229;
-    --ll-sidebar-width: 18rem;
+    --ll-sidebar-width: 16rem;
     --ll-tap-size: 2.75rem;
     --ll-space-2: 0.5rem;
     --ll-space-3: 0.75rem;
@@ -10,7 +10,7 @@
     --ll-space-row: 0.875rem;
     --ll-space-section: 2rem;
     --ll-focus-outline-offset: 0.125rem;
-    --ll-header-toggle-inset: 0.875rem;
+    --ll-header-toggle-inset: 0.75rem;
     --ll-header-row-height: 4rem;
     --ll-capture-action-clearance: 6rem;
     --ll-event-expense-color: #146c43;
@@ -60,6 +60,10 @@ body {
 
     .app-wrapper--narrow {
         margin-inline-start: var(--cui-sidebar-narrow-width, 4rem);
+    }
+
+    .app-wrapper--hidden {
+        margin-inline-start: 0;
     }
 }
 

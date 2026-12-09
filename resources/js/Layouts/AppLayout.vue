@@ -11,6 +11,7 @@ defineProps({
 
 const page = usePage();
 const sidebarOpen = ref(false);
+const sidebarHidden = ref(false);
 const sidebarNarrow = ref(false);
 const isDesktop = ref(false);
 const header = ref(null);
@@ -28,6 +29,11 @@ async function closeSidebar() {
 }
 
 function toggleSidebar() {
+    if (isDesktop.value) {
+        sidebarHidden.value = !sidebarHidden.value;
+        return;
+    }
+
     if (sidebarOpen.value) closeSidebar();
     else sidebarOpen.value = true;
 }
@@ -51,6 +57,7 @@ onBeforeUnmount(() => desktopQuery?.removeEventListener('change', handleBreakpoi
         :current-path="currentPath"
         :is-desktop="isDesktop"
         :open="sidebarOpen"
+        :hidden="sidebarHidden"
         :narrow="sidebarNarrow"
         @close="closeSidebar"
         @toggle-narrow="sidebarNarrow = !sidebarNarrow"
@@ -58,20 +65,24 @@ onBeforeUnmount(() => desktopQuery?.removeEventListener('change', handleBreakpoi
 
     <div
         class="app-wrapper wrapper d-flex flex-column min-vh-100"
-        :class="{ 'app-wrapper--narrow': sidebarNarrow }"
+        :class="{
+            'app-wrapper--narrow': sidebarNarrow,
+            'app-wrapper--hidden': isDesktop && sidebarHidden,
+        }"
         :inert="sidebarOpen"
     >
         <AppHeader
             ref="header"
             :current-path="currentPath"
-            :navigation-expanded="sidebarOpen"
+            :navigation-expanded="isDesktop ? !sidebarHidden : sidebarOpen"
+            :is-desktop="isDesktop"
             :user="page.props.auth?.user"
             :breadcrumbs="breadcrumbs"
             @toggle-navigation="toggleSidebar"
         />
 
         <main class="body flex-grow-1">
-            <div class="container-fluid px-3 px-lg-4 pb-4">
+            <div class="container-lg px-3 px-lg-4 pb-4">
                 <p
                     v-if="successMessage"
                     class="alert alert-success"

@@ -1,17 +1,28 @@
 <script setup>
+import SimpleBar from 'simplebar';
 import AppSidebarNavGroup from './AppSidebarNavGroup.vue';
 import AppSidebarNavLink from './AppSidebarNavLink.vue';
 import AppSidebarNavTitle from './AppSidebarNavTitle.vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 defineProps({
     entries: { type: Array, required: true },
     currentPath: { type: String, required: true },
 });
 const emit = defineEmits(['close']);
+const navigationElement = ref(null);
+let simpleBar;
+
+onMounted(() => {
+    simpleBar = new SimpleBar(navigationElement.value);
+});
+
+onBeforeUnmount(() => simpleBar?.unMount());
 </script>
 
 <template>
     <nav
+        ref="navigationElement"
         class="sidebar-nav"
         aria-label="Primary navigation"
     >

@@ -14,6 +14,19 @@ const initials = computed(() =>
         .map((part) => part[0].toUpperCase())
         .join(''),
 );
+
+const accountItems = [
+    { label: 'Updates', icon: 'bell', badge: '8', badgeClass: 'bg-info' },
+    { label: 'Messages', icon: 'mail', badge: '42', badgeClass: 'bg-success' },
+    { label: 'Tasks', icon: 'task' },
+    { label: 'Comments', icon: 'comment' },
+];
+const settingsItems = [
+    { label: 'Profile', icon: 'user' },
+    { label: 'Settings', icon: 'settings' },
+    { label: 'Payments', icon: 'payment' },
+    { label: 'Projects', icon: 'project' },
+];
 </script>
 
 <template>
@@ -22,6 +35,7 @@ const initials = computed(() =>
         :label="user.name ? `Account menu for ${user.name}` : 'Account menu'"
         toggle-class="py-0 pe-0 d-flex align-items-center"
         panel-class="pt-0"
+        :focus-first-item="false"
     >
         <template #toggle>
             <span class="app-header-account-details d-flex flex-column text-end me-2 lh-sm">
@@ -51,11 +65,56 @@ const initials = computed(() =>
             </span>
         </template>
         <template #default="{ close }">
+            <div
+                class="dropdown-header bg-body-tertiary text-body-secondary fw-semibold rounded-top mb-2"
+            >
+                Account
+            </div>
+            <span
+                v-for="item in accountItems"
+                :key="item.label"
+                class="dropdown-item app-user-menu__item"
+            >
+                <Icon
+                    :name="item.icon"
+                    class="me-2"
+                />
+                {{ item.label }}
+                <span
+                    v-if="item.badge"
+                    class="badge badge-sm ms-2"
+                    :class="item.badgeClass"
+                >
+                    {{ item.badge }}
+                </span>
+            </span>
+            <div class="dropdown-header bg-body-tertiary text-body-secondary fw-semibold my-2">
+                <div class="fw-semibold">Settings</div>
+            </div>
+            <span
+                v-for="item in settingsItems"
+                :key="item.label"
+                class="dropdown-item app-user-menu__item"
+            >
+                <Icon
+                    :name="item.icon"
+                    class="me-2"
+                />
+                {{ item.label }}
+            </span>
+            <div class="dropdown-divider"></div>
+            <span class="dropdown-item app-user-menu__item">
+                <Icon
+                    name="lock"
+                    class="me-2"
+                />
+                Lock Account
+            </span>
             <Link
                 href="/logout"
                 method="post"
                 as="button"
-                class="dropdown-item app-header-user-menu__item"
+                class="dropdown-item app-user-menu__item"
                 @click="close(true)"
             >
                 <Icon
@@ -75,6 +134,10 @@ const initials = computed(() =>
 }
 
 @media (width >= 992px) {
+    .app-user-menu__item {
+        min-block-size: auto;
+    }
+
     .app-header-account-details {
         max-inline-size: 18rem;
     }

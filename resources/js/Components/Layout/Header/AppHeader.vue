@@ -10,6 +10,7 @@ import { ref } from 'vue';
 defineProps({
     currentPath: { type: String, required: true },
     navigationExpanded: { type: Boolean, required: true },
+    isDesktop: { type: Boolean, required: true },
     user: { type: Object, default: null },
     breadcrumbs: { type: Array, default: () => [] },
 });
@@ -25,6 +26,7 @@ defineExpose({ focusNavigationToggle: () => navigationToggle.value?.focus() });
             <AppHeaderToggler
                 ref="navigationToggle"
                 :navigation-expanded="navigationExpanded"
+                :is-desktop="isDesktop"
                 @toggle-navigation="emit('toggle-navigation')"
             />
             <AppHeaderSearch />

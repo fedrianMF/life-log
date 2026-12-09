@@ -19,7 +19,10 @@ defineProps({
             :aria-label="label"
             :aria-current="active ? 'page' : undefined"
         >
-            <Icon :name="icon" />
+            <Icon
+                :name="icon"
+                class="icon-lg"
+            />
         </Link>
         <span
             v-else
@@ -27,7 +30,10 @@ defineProps({
             :aria-label="label"
             aria-disabled="true"
         >
-            <Icon :name="icon" />
+            <Icon
+                :name="icon"
+                class="icon-lg"
+            />
         </span>
     </li>
 </template>

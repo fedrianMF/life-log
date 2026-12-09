@@ -1,12 +1,13 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 
-defineProps({
+const props = defineProps({
     panelId: { type: String, required: true },
     label: { type: String, required: true },
     toggleClass: { type: String, default: '' },
     panelClass: { type: String, default: '' },
     panelTag: { type: String, default: 'div', validator: (tag) => ['div', 'ul'].includes(tag) },
+    focusFirstItem: { type: Boolean, default: true },
 });
 
 const root = ref(null);
@@ -29,7 +30,9 @@ async function toggleDropdown() {
 
     isOpen.value = true;
     await nextTick();
-    if (isOpen.value) panel.value.querySelector('.dropdown-item')?.focus();
+    if (isOpen.value && props.focusFirstItem) {
+        panel.value.querySelector('a.dropdown-item, button.dropdown-item')?.focus();
+    }
 }
 
 function handleOutsideInteraction(event) {
@@ -57,7 +60,7 @@ onBeforeUnmount(() => {
 <template>
     <li
         ref="root"
-        class="nav-item dropdown d-flex align-items-center"
+        class="nav-item dropdown app-header-dropdown d-flex align-items-center"
         @keydown.esc="handleEscape"
     >
         <button
@@ -85,9 +88,14 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.app-header-dropdown {
+    position: relative;
+}
+
 .dropdown-menu-end {
+    position: absolute;
+    inset-block: 100% auto;
     inset-inline: auto 0;
-    top: 100%;
 }
 
 .app-theme-menu {

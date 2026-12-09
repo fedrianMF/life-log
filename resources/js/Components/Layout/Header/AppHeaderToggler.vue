@@ -1,10 +1,17 @@
 <script setup>
 import Icon from '../../Icon.vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
-defineProps({ navigationExpanded: { type: Boolean, required: true } });
+const props = defineProps({
+    navigationExpanded: { type: Boolean, required: true },
+    isDesktop: { type: Boolean, required: true },
+});
 const emit = defineEmits(['toggle-navigation']);
 const button = ref(null);
+const label = computed(() => {
+    if (props.isDesktop) return props.navigationExpanded ? 'Hide sidebar' : 'Show sidebar';
+    return props.navigationExpanded ? 'Close navigation' : 'Open navigation';
+});
 
 defineExpose({ focus: () => button.value?.focus() });
 </script>
@@ -12,14 +19,17 @@ defineExpose({ focus: () => button.value?.focus() });
 <template>
     <button
         ref="button"
-        class="header-toggler d-lg-none app-tap-target"
+        class="header-toggler app-tap-target"
         type="button"
         aria-controls="app-sidebar"
         :aria-expanded="navigationExpanded"
-        aria-label="Toggle navigation"
+        :aria-label="label"
         @click="emit('toggle-navigation')"
     >
-        <Icon name="menu" />
+        <Icon
+            name="menu"
+            class="icon-lg"
+        />
     </button>
 </template>
 
